@@ -27,4 +27,5 @@ OpenAI Dot and Astra agents contributed to the mathematical exploration, proof d
 
 - [Reproduction instructions](REPRODUCE.md) and [SHA-256 manifest](SHA256SUMS).
 - [Citation metadata](CITATION.cff) and [license](LICENSE). The manuscript and documentation are CC BY 4.0; the Python and Lean code is MIT.
+- [GitHub release v1.1.0 (completed preprint)](https://github.com/family36/secret-sharing-on-paths/releases/tag/v1.1.0).
 - [GitHub release v1.0.0 (original snapshot)](https://github.com/family36/secret-sharing-on-paths/releases/tag/v1.0.0).
