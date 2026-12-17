@@ -1,14 +1,28 @@
 # Bounded-capacity secret sharing on paths: sharp locality and exact worst-case dealer randomness
 
-**Keita Yamamoto** · 17 December 2026 · Preprint, not peer reviewed
+**Author** Keita Yamamoto · **Status** Preprint, not peer reviewed · 17 December 2026
 
-[Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Reproduction instructions](REPRODUCE.md)
+Read the [paper (PDF)](paper/main.pdf) or see the [LaTeX source](paper/main.tex).
 
-The paper studies perfect sharing of one bit on a path when each vertex has a separately prescribed finite share alphabet. Every edge recovers the bit, and every independent set must jointly hide it.
+## In plain words
 
-- **Feasibility.** Checking contiguous windows of at most twelve vertices suffices, and the bound is sharp. Capacity clipping at nine also preserves feasibility and is sharp.
-- **Extremal randomness.** Among feasible capacity words on a path of length $n$ (here $n$ counts vertices), the largest minimum uniform tape count is $6^r$ at $n=3r+1$ and $2\cdot6^r$ at $n=3r+2$ or $3r+3$. The same words attain the logarithmic worst-case value for every Rényi order. This does not determine the optimum for each capacity word.
+Imagine people standing in a line, each holding a share of a secret bit. Any two neighbors can recover the bit, but any group with no neighboring pair learns nothing, even if its members pool their shares. If each person can hold only a limited number of different share values, when is such a scheme possible, and how much randomness might the dealer need?
 
-The manuscript contains the general proofs. Python replays check selected constructions, finite exact searches, and consistency of feasibility planners. The Lean file verifies only the final integer arithmetic of the upper bound.
+## Results
 
-See [optional construction examples](support/OPTIONAL_CONSTRUCTION_EXAMPLES.md) for two examples not needed in the main proof. See the manuscript's AI-use statement for the roles of research and critique tools, and [CITATION.cff](CITATION.cff) to cite this preprint. No journal acceptance or DOI is claimed.
+- **Existence and sharp locality.** A capacity sequence is feasible if and only if all its contiguous windows of at most 12 vertices are feasible. The window size 12 is best possible. Clipping each capacity at 9 preserves feasibility, and the clipping threshold is also sharp.
+- **Exact worst-case dealer randomness.** Over feasible capacity sequences on an $n$-vertex path, the largest minimum uniform tape count is $6^r$ for $n=3r+1$ and $2\cdot 6^r$ for $n=3r+2$ or $3r+3$. The same extremal sequences attain the corresponding worst-case entropy for every Rényi order. This is a worst-case result, not a formula for the minimum at each individual sequence.
+
+## Verification
+
+The general proofs are in the manuscript. The Python scripts replay selected constructions and finite searches and compare feasibility planners. The Lean file checks the integer arithmetic of the upper bound, not the full classification. Two additional constructions are described in the [optional examples](support/OPTIONAL_CONSTRUCTION_EXAMPLES.md).
+
+## AI use
+
+OpenAI Dot and Astra agents contributed to the mathematical exploration, proof development, literature research, manuscript preparation, and reproduction code. Codex, Claude Code, and Antigravity Gemini provided separate informal critiques of earlier drafts. The manuscript's AI-use statement describes these roles. These checks are not journal peer review.
+
+## Files and citation
+
+- [Reproduction instructions](REPRODUCE.md) and [SHA-256 manifest](SHA256SUMS).
+- [Citation metadata](CITATION.cff) and [license](LICENSE). The manuscript and documentation are CC BY 4.0; the Python and Lean code is MIT.
+- [GitHub release v1.0.0](https://github.com/family36/secret-sharing-on-paths/releases/tag/v1.0.0).
