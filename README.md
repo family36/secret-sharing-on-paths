@@ -4,6 +4,8 @@
 
 Read the [paper (PDF)](paper/main.pdf) or see the [LaTeX source](paper/main.tex).
 
+**DOI (preprint v1.1.0):** [10.5281/zenodo.25319659](https://doi.org/10.5281/zenodo.25319659).
+
 ## In plain words
 
 Imagine people standing in a line, each holding a share of a secret bit. Any two neighbors can recover the bit, but any group with no neighboring pair learns nothing, even if its members pool their shares. If each person can hold only a limited number of different share values, when is such a scheme possible, and how much randomness might the dealer need?

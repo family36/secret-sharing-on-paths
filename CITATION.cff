@@ -16,6 +16,7 @@ keywords:
 preferred-citation:
   type: article
   status: preprint
+  doi: "10.5281/zenodo.25319659"
   title: "Bounded-capacity secret sharing on paths: sharp locality and exact worst-case dealer randomness"
   authors:
     - family-names: Yamamoto
