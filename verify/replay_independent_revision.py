@@ -22,10 +22,12 @@ def projection_counts(rows, obs):
     return Counter(tuple(row[i] for i in obs) for row in rows)
 
 
-def verify(name, cap, table):
+def verify(name, cap, table, expected_n=None):
     rows0, rows1 = table(0), table(1)
     n = len(cap)
     assert rows0 and len(rows0) == len(rows1)
+    if expected_n is not None:
+        assert len(rows0) == len(rows1) == expected_n, (name, len(rows0), expected_n)
     assert all(len(row) == n for row in rows0 + rows1)
     actual = tuple(len({row[i] for row in rows0 + rows1}) for i in range(n))
     assert all(a <= c for a, c in zip(actual, cap, strict=True))
@@ -111,6 +113,26 @@ def example_exception_nine(s):
     return rows
 
 
+def example_join_six_seven(s):
+    rows = []
+    for p, q in product(PHASES, repeat=2):
+        x, b, c, y = core(p, s)
+        u, f, g, v = core(q, s)
+        ell = y if s else p[2]
+        rho = u if s else q[2]
+        rows.append((x, b, c, (y, rho == 0), (u, ell) if u else (u,), f, g, v))
+    return rows
+
+
+def example_tight_join(s):
+    rows = []
+    for p, q, k in product(PHASES, PHASES, BITS):
+        x, b, c, y = core(p, s)
+        u, f, g, v = core(q, s)
+        rows.append((x, b, c, (y, k), (u, k ^ s), f, g, v))
+    return rows
+
+
 def core_chain(joins):
     # S identifies two flanks; R and L send the source's missing color.
     starts = [0]
@@ -160,11 +182,17 @@ def main():
     verify("left eleven-site window", cap[::-1],
            lambda s: [row[::-1] for row in example_window_eleven(s)])
     verify("four-edge exception", (2, 6, 3, 3, 6, 4, 3, 4, 2), example_exception_nine)
+    verify("tight two-core join (6,6)", (3,3,3,6,6,3,3,3), example_tight_join, 72)
+    verify("soft two-core join (6,7)", (3,3,3,6,7,3,3,3), example_join_six_seven, 36)
+    verify("reflected soft join (7,6)", (3,3,3,7,6,3,3,3),
+           lambda s: [row[::-1] for row in example_join_six_seven(s)], 36)
+    verify("two-core join (5,8)", (3,3,3,5,8,3,3,3),
+           lambda s: [bridge_five_eight(s,p,q) for p,q in product(PHASES,repeat=2)], 36)
     for length in (1, 2):
         for joins in map("".join, product("SLR", repeat=length)):
             if "LR" not in joins:
                 caps, table = core_chain(joins)
-                verify("core chain " + joins, caps, table)
+                verify("core chain " + joins, caps, table, 6 ** (length + 1))
 
 
 if __name__ == "__main__":

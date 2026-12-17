@@ -8,7 +8,7 @@ python -E -B -X utf8 verify/replay_capacity_regressions.py
 python -E -B -X utf8 support/audit-ii/free_path_upper_bound_unified.py
 ```
 
-The finite checks cover exact edge recovery and joint secrecy for selected explicit tables (including all 11 directed layouts with two or three cores), the 12-vertex obstruction and selected regressions, and agreement of three planners on 146,110 capacity inputs. The planners share mathematical ingredients, and their agreement is not an independent proof on every input.
+The finite checks cover exact edge recovery and joint secrecy for selected explicit tables (including the tight and soft two-core joins and all 11 directed layouts with two or three cores; their tape counts are asserted), the 12-vertex obstruction and selected regressions, and agreement of three planners on 146,110 capacity inputs. The planners share mathematical ingredients, and their agreement is not an independent proof on every input. The regression also checks the general construction's plan costs for the exponential-gap family at two through nine cores, without materializing the large tables.
 
 Direct sharpness check for the 12-vertex feasibility window:
 

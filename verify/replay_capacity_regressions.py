@@ -68,6 +68,12 @@ def tests():
     assert Counter(hit) == {24:6,30:2}
     print("38 specified full-table calls, 34 distinct; 10 type-A-targeted plans, 8 triggered", flush=True)
 
+    for r in range(2, 10):
+        c = (3,3,3,9) + (9,3,3,9) * (r - 2) + (9,3,3,3)
+        plan = make(c)
+        assert plan is not None and U["plan_cost"](plan) == 6**r * 2**(r//2), r
+    print("Core-chain gap formula: planner counts for r=2..9 PASS", flush=True)
+
     # Application-scope regression: do not use either recursive full-row
     # witness generator to decide structural feasibility on long inputs.
     long2 = (2,) + (4,2)*1000

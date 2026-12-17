@@ -34,9 +34,10 @@ We study perfect secret sharing of one bit on a path, with a prescribed integer 
 Feasibility on paths is governed by a sharp finite window, while optimal dealer randomness involves joint observations across the path. The exact worst-case cost and the exact costs for the core chains in Theorem~\ref{thm:core-chain} do not determine the optimum for an arbitrary feasible capacity word. The next questions are whether that optimum can be computed efficiently and when nonuniform dealer weights improve it. Other directions include local feasibility criteria on broader graph classes, rigidity for larger secret alphabets, and the cost per bit when several secrets are shared together with correspondingly enlarged alphabets.
 
 \section*{AI assistance and verification}
-OpenAI Dot and its Astra-based research agents assisted with mathematical exploration, development and exposition of the results (Sections~\ref{sec:model}--\ref{sec:lower} and Appendix~\ref{sec:local-proof}), literature comparisons and drafting (Section~\ref{sec:related}), and preparation of reproduction code. Codex with Astra~6.3, Claude Code with Claude Opus~5.5, and Antigravity with Gemini~4 Neon supplied separate informal critiques of earlier drafts; an additional Astra review checked the first public version. These were not journal peer reviews. The accompanying finite checks are not a formal proof of the general results; the Lean script covers only the integer inequalities used in the upper bound.
+OpenAI Dot and its Astra-based research agents assisted with mathematical exploration, development and exposition of the results (Sections~\ref{sec:model}--\ref{sec:lower} and Appendices~\ref{sec:local-proof}--\ref{sec:tight-two-proof}), literature comparisons and drafting (Section~\ref{sec:related}), and preparation of reproduction code. Codex with Astra~6.3, Claude Code with Claude Opus~5.5, and Antigravity with Gemini~4 Neon supplied separate informal critiques of earlier drafts; an additional Astra review checked the first public version. These were not journal peer reviews. The accompanying finite checks are not a formal proof of the general results; the Lean script covers only the integer inequalities used in the upper bound.
 \appendix
 \input{sections/local-proof}
+\input{sections/tight-two}
 \clearpage
 \input{sections/references}
 \end{document}

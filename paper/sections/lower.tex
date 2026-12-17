@@ -47,16 +47,39 @@ For any prior on the secret bit, the maximum over $c\in\F_n$ of the infimum of $
 On each attaining vector with $n\ge4$, for either fixed secret the uniform projection described above is a deterministic function of the full shares $X$. Hence $H(P_s)\ge\log_2\M(n)$ for each secret $s$. Averaging with its prior gives the same lower bound for $H(X\mid S)$, also when one secret has prior probability zero. The length-one case is zero; the length-two and length-three attaining vectors force a fair binary share at a vertex incident to an edge by Lemma~\ref{lem:half}. Its law is the same in both secrets. For every feasible vector the uniform construction uses at most $\M(n)$ indices and $H(X\mid S)\le H(R)$. Combining both directions proves the statement. It does not equate the two infima at each capacity vector.
 \end{proof}
 
+\subsection{Exact costs at a single direct join}
+\begin{proposition}[Two cores, one direct join]\label{prop:tight-two}
+For $c=(3,3,3,a,b,3,3,3)$, let $N_*(c)$ be the minimum number of uniform tapes when $c$ is feasible. Then
+\[
+N_*(c)=
+\begin{cases}
+72,&(a,b)=(6,6),\\
+36,&\text{otherwise}.
+\end{cases}
+\]
+The feasible uniform tape counts are exactly the positive multiples of $N_*(c)$. The minimum cost for every R\'enyi order is $\log_2 N_*(c)$, as is the minimum of $H(X\mid S)$ for any secret prior.
+\end{proposition}
+\begin{proof}
+Appendix~\ref{sec:short-proof} characterizes the feasible pairs: up to reflection they dominate $(3,9)$, $(5,8)$, or $(6,6)$. Its joint phase law forces a uniform $36$-point projection in either secret. For the tight pair $(6,6)$, Appendix~\ref{sec:tight-two-proof} forces an additional fair bit conditional on both phases, giving a uniform $72$-point projection. Each projection is a deterministic function of the shares and secret, and hence of the tape at fixed secret. This proves the entropy, conditional-entropy and divisibility lower bounds.
+
+The short-bridge constructions already attain $36$ at $(3,9)$ and $(5,8)$, and $72$ at $(6,6)$. The only further minimal pair needed for the cheaper cost is $(6,7)$. Use independent uniform phases and set both wide secrets to zero. With $\ell$ and $\rho$ the left and right missing colors and $y,u$ the facing colors, put
+\[
+D=(y,[\rho=0]),\qquad
+V=\begin{cases}(u,\ell),&u\ne0,\\ (u),&u=0.\end{cases}
+\]
+These have at most six and seven glyphs, respectively. For $u\ne0$, the test $\ell=y$ recovers $s$; for $u=0$, $[\rho=0]=s$. The core edges use their usual projected colors. A legal view cannot see both $D,V$. Each observed supplement comes from a core whose sending flank is absent, and is covered by the one-sided privacy in Lemma~\ref{lem:one-sided}; the decision to include $\ell$ depends only on the receiver's observed color. Independence of phases then gives joint secrecy. Reflection and capacity monotonicity give all remaining cases. Repeating every row equally gives all multiples of the minimum.
+\end{proof}
+
 \subsection{Exact costs for chains with shared and direct joins}
 \begin{theorem}[Ternary core chains]\label{thm:core-chain}
 Form a path from $r\ge1$ four-vertex cores, each with inner capacities three and flank capacities at least three. Consecutive cores either share one flank of capacity at least nine or have their facing flanks joined by an edge. There are no other vertices. Suppose each joining edge can be directed toward a flank of capacity at least nine so that no core sends on both sides. Then
 \[
 \mu_{\rm unif}(c)=6^r,\qquad h_\alpha(c)=r\log_2 6\quad(0\le\alpha\le\infty).
 \]
-The feasible uniform tape counts are exactly the positive multiples of $6^r$. For any secret prior the infimum of $H(X\mid S)$ is also $r\log_2 6$.
+The feasible uniform tape counts are exactly the positive multiples of $6^r$. For any secret prior the infimum of $H(X\mid S)$ is also $r\log_2 6$. The lower bounds and divisibility by $6^r$ hold on every feasible chain of the stated form, irrespective of the direction condition; that condition is sufficient for attainment.
 \end{theorem}
 \begin{proof}
-Split the chain at the direct edges into maximal blocks of shared cores. Use the three modes above. To vary the legal observations on one block, fix each block strictly to its left to have only a final $+$, all other modes zero; fix each block to its right to have only an initial $-$, all other modes zero. These modes omit respectively the last flank and first flank of those blocks. Thus every direct edge has an unobserved end regardless of the mode choice in the selected block. Within that block, use its all-zero modes, initial $-$, final $+$, and each internal pair $+,-$, as in the shared-only proof. These are all legal on the full path.
+View each phase law as a measure on all of $S_3^r$, with any absent word initially assigned mass zero. Split the chain at the direct edges into maximal blocks of shared cores. Use the three modes above. To vary the legal observations on one block, fix each block strictly to its left to have only a final $+$, all other modes zero; fix each block to its right to have only an initial $-$, all other modes zero. These modes omit respectively the last flank and first flank of those blocks. Thus every direct edge has an unobserved end regardless of the mode choice in the selected block. Within that block, use its all-zero modes, initial $-$, final $+$, and each internal pair $+,-$, as in the shared-only proof. These are all legal on the full path.
 
 Projected reports use both projected colors when a common flank is read. For any of the specified legal mode words $v$ the reports are injective in the tuple of phases for each secret, with the same image: the coordinatewise swaps carry one encoding of the reports to the other. Lemma~\ref{lem:transitive-transport} applies. Comparing each mode with the selected block's all-zero mode cancels all fixed external swaps. On a block from $a$ to $b$, the resulting generators are $\alpha_a$, $\beta_j\alpha_{j+1}$ for $a\le j<b$, and $\beta_b$. The conjugation argument above generates $S_3$ independently on each coordinate of the block. Varying the block gives all of $S_3^r$, so both phase laws are uniform on $6^r$ words. The phase word is deterministic both from the tape at a fixed secret and from the full shares given that secret. The atom, divisibility and conditional-entropy arguments of the preceding subsection give the lower bounds.
 

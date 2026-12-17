@@ -3,6 +3,8 @@ In graph secret sharing, an edge authorizes its endpoints to recover the secret,
 
 Consider a four-vertex path with capacity words $(3,3,3,4)$ and $(3,3,4,3)$; the bounds have the same multiset and round to two bits per vertex. For $(3,3,3,4)$, Lemma~\ref{lem:four} forces a uniform six-state projection, and the ternary construction attains it. For $(3,3,4,3)$, two independent fair bits $K,L$ suffice: distribute $(K,K\oplus s,(K,L),L\oplus s)$, the reflection of the construction of Capocelli et al.~\cite[Remark~2]{CapocelliShares}. Every edge recovers $s$ by XOR, and the three maximal independent views have secret-independent distributions. Proposition~\ref{prop:baseline} makes this second cost optimal. Thus the two words have different optimal tape counts, six and four, and different optimal randomness entropies at every R\'enyi order.
 
+A single extra symbol can also save a full bit. On two adjacent four-vertex cores with all outside alphabet bounds equal to three, increasing the two facing bounds from $(6,6)$ to $(6,7)$ reduces the minimum from $72$ to $36$ tapes. Proposition~\ref{prop:tight-two} shows this gap persists for every R\'enyi order, including when the dealer uses nonuniform probabilities.
+
 \paragraph{Feasibility and sharp locality.}
 Theorem~\ref{thm:locality} gives an exact feasibility test: check contiguous windows of at most twelve vertices, clipping capacities at nine. Both constants are sharp. Section~\ref{sec:feasibility} also proves the equivalent induced-subgraph formulation.
 

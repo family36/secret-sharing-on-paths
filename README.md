@@ -13,6 +13,8 @@ Imagine people standing in a line, each holding a share of a secret bit. Any two
 - **Existence and sharp locality.** A capacity sequence is feasible if and only if all its contiguous windows of at most 12 vertices are feasible. The window size 12 is best possible. Clipping each capacity at 9 preserves feasibility, and the clipping threshold is also sharp.
 - **Exact worst-case dealer randomness.** Over feasible capacity sequences on an $n$-vertex path, the largest minimum uniform tape count is $6^r$ for $n=3r+1$ and $2\cdot 6^r$ for $n=3r+2$ or $3r+3$. The same extremal sequences attain the corresponding worst-case entropy for every Rényi order. This is a worst-case result, not a formula for the minimum at each individual sequence.
 
+- **Exact instance costs.** For a specified family of ternary core chains, both the minimum uniform tape count and the Rényi costs are exact, and the general construction can use exponentially more tapes than necessary. In the eight-vertex two-core family, raising the facing capacities from `(6,6)` to `(6,7)` reduces the minimum from 72 tapes to 36.
+
 ## Verification
 
 The general proofs are in the manuscript. The Python scripts replay selected constructions and finite searches and compare feasibility planners. The Lean file checks the integer arithmetic of the upper bound, not the full classification. Two additional constructions are described in the [optional examples](support/OPTIONAL_CONSTRUCTION_EXAMPLES.md).
@@ -25,4 +27,4 @@ OpenAI Dot and Astra agents contributed to the mathematical exploration, proof d
 
 - [Reproduction instructions](REPRODUCE.md) and [SHA-256 manifest](SHA256SUMS).
 - [Citation metadata](CITATION.cff) and [license](LICENSE). The manuscript and documentation are CC BY 4.0; the Python and Lean code is MIT.
-- [GitHub release v1.0.0](https://github.com/family36/secret-sharing-on-paths/releases/tag/v1.0.0).
+- [GitHub release v1.0.0 (original snapshot)](https://github.com/family36/secret-sharing-on-paths/releases/tag/v1.0.0).
