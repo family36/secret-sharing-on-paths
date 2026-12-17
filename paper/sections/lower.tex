@@ -49,15 +49,15 @@ On each attaining vector with $n\ge4$, for either fixed secret the uniform proje
 
 \subsection{Exact costs at a single direct join}
 \begin{proposition}[Two cores, one direct join]\label{prop:tight-two}
-For $c=(3,3,3,a,b,3,3,3)$, let $N_*(c)$ be the minimum number of uniform tapes when $c$ is feasible. Then
+For every feasible capacity word $c=(3,3,3,a,b,3,3,3)$, the minimum number of uniform tapes is given by
 \[
-N_*(c)=
+\mu_{\rm unif}(c)=
 \begin{cases}
 72,&(a,b)=(6,6),\\
 36,&\text{otherwise}.
 \end{cases}
 \]
-The feasible uniform tape counts are exactly the positive multiples of $N_*(c)$. The minimum cost for every R\'enyi order is $\log_2 N_*(c)$, as is the minimum of $H(X\mid S)$ for any secret prior.
+The feasible uniform tape counts are exactly the positive multiples of $\mu_{\rm unif}(c)$. The minimum cost for every R\'enyi order is $\log_2 \mu_{\rm unif}(c)$, as is the minimum of $H(X\mid S)$ for any secret prior.
 \end{proposition}
 \begin{proof}
 Appendix~\ref{sec:short-proof} characterizes the feasible pairs: up to reflection they dominate $(3,9)$, $(5,8)$, or $(6,6)$. Its joint phase law forces a uniform $36$-point projection in either secret. For the tight pair $(6,6)$, Appendix~\ref{sec:tight-two-proof} forces an additional fair bit conditional on both phases, giving a uniform $72$-point projection. Each projection is a deterministic function of the shares and secret, and hence of the tape at fixed secret. This proves the entropy, conditional-entropy and divisibility lower bounds.
@@ -88,3 +88,24 @@ For attainment, sample independent uniform phases and set all wide secrets to ze
 
 \paragraph{An exponential gap for the general construction.}
 For $r\ge2$, take the word obtained by concatenating $(3,3,3,9)$, then $r-2$ copies of $(9,3,3,9)$, then $(9,3,3,3)$. It has $n=4r$ vertices. Orienting all joins to the right gives optimum $6^r$ by Theorem~\ref{thm:core-chain}. By contrast, Section~\ref{sec:upper}'s construction treats all $r-1$ direct joins as paid edges on one rail; its extra bit count is $\lceil(r-1)/2\rceil=\lfloor r/2\rfloor$. Here neither exceptional budget occurs. Its tape count is therefore larger than the optimum by the factor $2^{\lfloor n/8\rfloor}$, or $\lfloor n/8\rfloor$ bits in logarithmic units. For $r=2$ the counts are $72$ and $36$. This compares a specific general construction with the exact cost on one family, not two different worst-case bounds.
+
+\subsection{Tight joins and maximum matching}
+\begin{theorem}[Tight and wide direct joins]\label{thm:tight-matching}
+Let a path consist of $r\ge1$ distinct four-vertex cores with inner capacities three and outside endpoint capacities at least three. Between successive cores there is one edge with facing capacities either $\mathsf T=(6,6)$ or $\mathsf W=(9,9)$. There are no other vertices. Let $H$ be the path on the $r$ core indices with only the $\mathsf T$ edges retained, and let $\nu=\nu(H)$ be its maximum matching size. Then
+\[
+\mu_{\rm unif}(c)=6^r2^\nu,\qquad
+h_\alpha(c)=r\log_2 6+\nu \quad (0\le\alpha\le\infty).
+\]
+The feasible uniform tape counts are exactly the positive multiples of $6^r2^\nu$. The minimum of $H(X\mid S)$ is $r\log_2 6+\nu$ for any secret prior.
+\end{theorem}
+\begin{proof}
+Fix a maximum matching $M$ in $H$. Tile the ordered list of cores by the selected adjacent pairs and the unmatched singleton cores. At each selected join $D_iA_{i+1}$, fix the labels of the two actual glyphs in each facing color class at $A_{i+1}$. The existence of these classes and their binary labels follows by restriction to the pair and Lemma~\ref{lem:tight-fair}. The projection associated with a pair is its two phases and this right-facing bit; the projection associated with a singleton is its phase.
+
+For a given tile let $Z$ be the actual glyphs on $(A_j,C_j)$ in every earlier core. This is an independent view: it omits $D_j$ at each direct join. If there is an earlier core, its last observed site $C_j$ is at distance two from the first site of the tile. Thus every positive value of $Z$ has common probability in the two secrets, and conditioning on it leaves a perfect scheme on the tile. At fixed secret, $Z$ determines each earlier core's phase in its original labels by the $+$ mode. It also reads all previously selected bits directly, each at its observed $A_{i+1}$.
+
+In every such conditional law, the original projected colors and core orientation persist by Lemma~\ref{lem:aligned}, applied on each core. A singleton phase is therefore uniform on six values. On a pair, the two-core argument of Appendix~\ref{sec:short-proof} uses the same projected mode transports and makes all $36$ original phase pairs equiprobable. Lemma~\ref{lem:tight-fair} then gives a fair right-facing bit at each phase pair. Its conditional color classes still have exactly two glyphs, so they are precisely the two original glyphs with their fixed labels. The pair projection is thus uniform on $72$ values in every positive conditional law. Averaging over the values of $Z$ consistent with any specified earlier tile projections gives that same uniform law conditional on those projections and the secret. The chain rule now gives a uniform projection on $6^{r-2|M|}72^{|M|}=6^r2^\nu$ points in either secret. The entire projection is a deterministic function of the shares at fixed secret. The atom bound for $R$, the entropy bound for $X$ at each secret, and divisibility for equally probable tapes follow.
+
+For attainment orient all $\mathsf W$ edges to the right and use full missing-color transmissions. Each $\mathsf T$ run of $k$ consecutive edges is a path with matching size $\lceil k/2\rceil$. Pair consecutive edges of the run from the left and use Lemma~\ref{lem:carrier} with one core between each pair. On an unpaired edge use an independent bit pad. The carrier centers are distinct and each has two $\mathsf T$ joins, so it sends no missing color. Every other core has its own independent phase and sends at most one missing color. A $\mathsf T$ flank uses its own color and one bit; a $\mathsf W$ receiver uses its own color and one extra color. The independent-factor rule in Lemma~\ref{lem:report-assembly} proves joint secrecy, treating each carrier as a single joint factor, and each edge recovers by its local rule. The cost is $r$ phases and $\sum\lceil k/2\rceil=\nu$ bits. This meets all the lower bounds. Duplicating each tape the same number of times gives all positive multiples.
+\end{proof}
+
+For example, the three joins $\mathsf{TTW}$ and $\mathsf{TWT}$ have the same multiset of capacity pairs, but yield respectively one and two matching edges. With the same outside capacities, their optima are $2592$ and $5184$ tapes. Counting the lengths of consecutive $\mathsf T$ runs gives the optimum exponent in one scan. This does not compute the optimum for arbitrary direct facing capacities or claim linear-time generation of the full tape table.

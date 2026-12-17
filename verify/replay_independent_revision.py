@@ -4,7 +4,7 @@ No manuscript planner is imported. The checks are finite regression examples,
 not proofs of the general necessary conditions or of claims about all inputs.
 """
 from collections import Counter
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 
 PHASES = list(permutations(range(3)))
 BITS = (0, 1)
@@ -22,7 +22,7 @@ def projection_counts(rows, obs):
     return Counter(tuple(row[i] for i in obs) for row in rows)
 
 
-def verify(name, cap, table, expected_n=None):
+def verify(name, cap, table, expected_n=None, *, maximal_only=False):
     rows0, rows1 = table(0), table(1)
     n = len(cap)
     assert rows0 and len(rows0) == len(rows1)
@@ -38,8 +38,13 @@ def verify(name, cap, table, expected_n=None):
         for i in range(n - 1)
     )
     obs = independent_sets(n)
+    if maximal_only:
+        # Every independent view is a projection of a maximal one.
+        obs = [o for o in obs if all(any(abs(i-j) <= 1 for j in o) for i in range(n))]
     assert all(projection_counts(rows0, o) == projection_counts(rows1, o) for o in obs)
-    print(f"{name}: PASS; N={len(rows0)}, {n-1} edges, {len(obs)} independent sets; caps={actual}")
+    kind = "maximal independent sets" if maximal_only else "independent sets"
+    print(f"{name}: PASS; N={len(rows0)}, {n-1} edges, {len(obs)} {kind}; caps={actual}")
+    return len(obs)
 
 
 def core(q, s):
@@ -162,6 +167,91 @@ def core_chain(joins):
     return tuple(caps), table
 
 
+def tw_chain(joins):
+    """All joins are direct. Pair consecutive tight edges left to right."""
+    r = len(joins) + 1
+    caps = [3] * (4 * r)
+    for i, join in enumerate(joins):
+        caps[4*i+3:4*i+5] = [6 if join == "T" else 9] * 2
+    pads = []
+    i = 0
+    while i < len(joins):
+        if joins[i] == "W":
+            i += 1
+        else:
+            paired = joins.startswith("TT", i)
+            pads.append((i, paired))
+            i += 2 if paired else 1
+
+    def table(s):
+        rows = []
+        for phases in product(PHASES, repeat=r):
+            colors = [(x,) for p in phases for x in core(p, s)]
+            for i, join in enumerate(joins):
+                if join == "W":  # D_i sends its missing color to A_{i+1}.
+                    colors[4*i+4] += (phases[i][1 if s else 2],)
+            for bits in product(BITS, repeat=len(pads)):
+                row = colors.copy()
+                for k, (i, paired) in zip(bits, pads, strict=True):
+                    row[4*i+3] += (k,)
+                    row[4*i+4] += (k ^ s,)
+                    if paired:
+                        x, y, z = phases[i+1]
+                        e = ((x > y) + (x > z) + (y > z)) % 2
+                        row[4*i+7] += (k ^ s ^ e,)
+                        row[4*i+8] += (k ^ e,)
+                rows.append(tuple(row))
+        return rows
+
+    return tuple(caps), table
+
+
+def maximum_matchings(joins):
+    # Brute force, independent of the greedy pad allocation above.
+    tight = [i for i, join in enumerate(joins) if join == "T"]
+    for k in range(len(tight), -1, -1):
+        candidates = [m for m in combinations(tight, k)
+                      if all(i+1 < j for i, j in zip(m, m[1:]))]
+        if candidates:
+            return candidates
+
+
+def check_prefixes(r, matching):
+    # Tile by matched pairs and remaining singletons. Read AC on every
+    # previous core, including A_{j+1} for each earlier selected join j.
+    start = count = 0
+    while start < r:
+        stop = start + (2 if start in matching else 1)
+        obs = {4*j + a for j in range(start) for a in (0, 2)}
+        assert all(i+1 not in obs for i in obs)
+        assert obs.isdisjoint(range(4*start-1, 4*stop+1))
+        assert all(4*(j+1) in obs for j in matching if j < start)
+        start = stop
+        count += 1
+    assert start == r and count == r - len(matching)
+    return count
+
+
+def replay_tw():
+    words = views = prefixes = 0
+    for s in BITS:
+        assert len({core(p, s)[::2] for p in PHASES}) == 6  # AC reads a phase.
+    for r in range(2, 12):
+        for joins in map("".join, product("TW", repeat=r-1)):
+            matchings = maximum_matchings(joins)
+            for matching in matchings:
+                prefixes += check_prefixes(r, matching)
+            if r <= 4:
+                caps, table = tw_chain(joins)
+                expected = 6**r * 2**len(matchings[0])
+                views += verify("direct chain " + joins, caps, table, expected,
+                                maximal_only=True)
+                words += 1
+    assert (words, views) == (14, 818)
+    print(f"T/W finite replays: {words} words (2-4 cores), {views} maximal views; "
+          f"{prefixes} conditioning prefixes (geometry only, 2-11 cores)")
+
+
 def main():
     verify("five-site valid source", (3, 3, 3, 6, 4), example_five)
     obs = (1, 4)  # B and augmented T
@@ -193,6 +283,7 @@ def main():
             if "LR" not in joins:
                 caps, table = core_chain(joins)
                 verify("core chain " + joins, caps, table, 6 ** (length + 1))
+    replay_tw()
 
 
 if __name__ == "__main__":
