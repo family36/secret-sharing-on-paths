@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\AtBeginDocument{\renewcommand{\labelitemi}{\(\bullet\)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{U}
+\title{Bounded-capacity secret sharing on paths:\\ sharp locality and exact worst-case dealer randomness}
+\author{Keita Yamamoto}
+\date{17 December 2026 \\ Preprint, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study perfect secret sharing of one bit on a path, with a prescribed integer alphabet bound at each vertex. Adjacent pairs recover the secret, and every independent set has a secret-independent joint distribution. The capacity criterion reduces feasibility to windows of at most twelve vertices, and twelve is sharp. In the worst feasible capacity vector of length $n$, the minimum number of uniform dealer tapes is $6^r$ for $n=3r+1$ and $2\cdot6^r$ for $n=3r+2$ or $3r+3$. The same extremal value, in logarithmic units, holds for every Rényi order, including Shannon and min-entropy, even when the distribution of the dealer randomness is not uniform. The lower bound is based on a forced uniform permutation at each four-vertex core and on legal observations generating a transitive action on the joint phase space.
+\end{abstract}
+\noindent\textbf{Index terms:} Secret sharing, dealer randomness, R\'enyi entropy, path graphs.
+\medskip
+\input{sections/related}
+\input{sections/model}
+\input{sections/cores}
+\input{sections/feasibility}
+\input{sections/randomness}
+\input{sections/lower}
+\section*{AI assistance and verification}
+OpenAI Dot and its Astra-based research agents assisted with mathematical exploration, development and exposition of the results (Sections~II--VI and Appendix~A), literature comparisons and drafting (Section~I), and preparation of reproduction code. Codex with Astra~6.3, Claude Code with Claude Opus~5.5, and Antigravity with Gemini~4 Neon supplied separate informal critiques of earlier drafts. These were not journal peer reviews. The accompanying finite checks are not a formal proof of the general results; the Lean script covers only the integer inequalities used in the upper bound.
+\appendix
+\input{sections/local-proof}
+\clearpage
+\input{sections/references}
+\end{document}

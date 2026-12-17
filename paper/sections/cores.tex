@@ -1,0 +1,50 @@
+\section{Ternary cores}\label{sec:cores}
+The term \emph{ternary core} (or \emph{core} when unambiguous) denotes a specific ordered four-vertex configuration, not a core in the graph-theoretic sense used in the tree information-rate theorem of Csirmaz and Tardos~\cite{CsirmazTardos}. A ternary construction by itself is not the conclusion: the necessary form below applies even to arbitrary real probabilities and unbounded endpoint alphabets.
+\begin{lemma}[Four-vertex core]\label{lem:four}
+Let $A,B,C,D$ be consecutive. If $B$ and $C$ each have capacity at most three, then in any scheme there are deterministic color maps $x(A)$ and $y(D)$, a distinguished secret $\sigma$, and a labeling of the inner symbols by $\{0,1,2\}$ with the following property. In each secret the pair $(x,y)$ is uniform on the six ordered pairs of distinct colors. With $z=3-x-y$, the tuple $(x,B,C,y)$ is $(x,x,y,y)$ for the \emph{wide secret} $\sigma$ and $(x,z,z,y)$ for the \emph{narrow secret} $1-\sigma$. Thus the inner pair has six cells in the wide secret and three diagonal cells in the narrow secret.
+\end{lemma}
+\begin{proof}
+First $B$ cannot have a half-mass symbol $b$. We may exchange the two secret labels in this part of the proof. If it did, the neighborhoods $A_0,A_1$ of that symbol in the two secrets would partition the support of $A$ into two half-mass classes, with $B=b$ equivalent to $A\in A_s$ in secret $s$. The same holds for $C_0,C_1$. After that exchange if needed, $C_0$ is a singleton $\{c\}$. The symbol $c$ in turn defines a partition $D_0,D_1$ at $D$. In secret zero the joint event $A\in A_0,D\in D_0$ has mass $1/2$, and in secret one it is impossible, violating privacy of $\{A,D\}$. Reverse the path to rule out half-mass symbols of $C$. Lemma~\ref{lem:half} now forces exactly three positive symbols at each inside vertex, all of mass less than $1/2$.
+
+Let $N_s(b)$ be the set of $C$-neighbors of $b$ in secret $s$. The two nonempty neighborhoods are disjoint. Two different $b$ cannot have the same singleton neighbor in one secret: their two masses sum to more than $1/2$. For any fixed $A=a$ the two nonempty possible $B$-sets are disjoint, so at least one of them is $\{b\}$, in some secret $s$. Conditioning on $A=a$ preserves the scheme on $CD$. Therefore $C$ has at least two positive symbols there by Lemma~\ref{lem:half}. Both belong to $N_s(b)$, so $|N_s(b)|=2$, $|N_{1-s}(b)|=1$ and both conditional probabilities are $1/2$.
+
+For each pair $(s,b)$ with $|N_s(b)|=2$, let $E_{s,b}$ be the $A$-symbols that force $B=b$ in secret $s$. These sets cover the $A$-alphabet, each has mass at most $\Pr(B=b)$, and a symbol $b$ can occur in at most one pair. Their mass sum is both at least and at most one. Consequently every $b$ occurs, the $E_{s,b}$ partition the $A$-alphabet, and $B=b$ is equivalent to $A\in E_{s,b}$ in that secret. The degree-two secret must be the same for all three symbols. Otherwise two symbols have degree two in one secret and the third in the other. An $A$-symbol assigned to the latter must use one of the first two in the former secret, contradicting the partition.
+
+Call the common degree-two secret $\sigma$. The singleton neighborhoods in the other secret are distinct, so label them so that $B=C$ there. In secret $\sigma$ the off-diagonal cell $(b,c)$ has probability $\Pr(B=b)/2$. By reversing the argument it also has probability $\Pr(C=c)/2$ (the six-positive-cell secret is still $\sigma$). Hence both margins are uniform and each off-diagonal cell has probability $1/6$. The two partitions give the maps $x(A)$ and $y(D)$; in secret $\sigma$ they equal $B$ and $C$. By privacy of the ends, $(x,y)$ has the same law in the other secret. Edge recovery forbids $B=x$ and $C=y$ in that secret. Together with $B=C$, this forces the third color.
+\end{proof}
+
+\begin{lemma}[Five consecutive vertices]\label{lem:five}
+For $A-B-C-D-E$, with $B,C,D$ of capacity at most three, there are deterministic endpoint colors $u(A),w(E)$ such that $(u,v,w)$, with $v=C$ after labeling, is a uniform permutation in either secret. With a suitable choice of secret labels the shares projected to the three inner symbols and the two endpoint colors are
+\[
+  (u,u,v,v,w)\quad\text{and}\quad(u,v,v,w,w).
+\]
+Both $\{A,C\}$ and $\{C,E\}$ determine the permutation by a secret-independent map.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:four} to $ABCD$. Here $D$ has exactly three symbols, so identify it with its right endpoint color. In the wide secret $(B,C,D)=(x,y,y)$; in the other secret it is $(z,z,y)$. Applying the lemma to $BCDE$, its wide secret must be the other one, since its inner pair $C,D$ is unequal there and equal in the first. These already have aligned colors in the diagonal secret. In the second application, the endpoint projection at $B$ is its own symbol, since $B=C$ in its wide secret. At $E$ the projection $w$ is $D=y$ in that secret; in the first secret it is the third color outside $B=x,C=y$, namely $z$. Use $u=x$ and $v=C$. For a given secret, the new ordered triple is the original uniform triple or the same triple with the last two entries transposed.
+
+Conversely use the displayed rows with an independent uniform permutation. Each edge determines the secret by equality or inequality of the corresponding colors. The maximal independent views are $ACE$, which sees the entire permutation, and $AD,BE,BD$, which each see a uniform pair of different colors. Thus these laws are secret-independent.
+\end{proof}
+
+\begin{lemma}[What a neighboring site has to learn]\label{lem:mark}
+In the four-vertex form of Lemma~\ref{lem:four}, write $M_L$ for $z$ in the wide secret and $x$ in the narrow secret; write $M_R$ for $z$ in the wide secret and $y$ in the narrow secret. If an endpoint color $i$ has just one actual symbol at a flank, its exterior neighbor determines the Boolean test of whether the corresponding missing color is $i$. This uses a deterministic map of that neighbor's actual symbol, independent of the secret. In particular flank capacities at most four force the full missing color and capacity five forces at least one such test.
+\end{lemma}
+\begin{proof}
+It suffices to place a neighbor $T$ just to the left of $A$, and take the wide secret to be zero. Define $J=(B,y)$; the missing color $M_L$ is the third color of $J$ in both secrets. The independent observation $T,B,y(D)$ has the same distribution in both secrets. For a fixed positive $T=t$, let the pair $(B,y)$ denote a directed edge between different colors. Its total incoming and outgoing masses at each color are equal: the laws of $T,C$ are equal, while $C=y$ in secret zero and $C=B$ in secret one. If an edge leaves $i$, then in secret zero the unique symbol at $A$ of type $i$ occurs together with $t$. No edge can then omit $i$, for such an edge would give $M_L=x=i$ in secret one and the very same pair on $TA$. If no edge leaves $i$, none enters $i$ either, so every edge omits $i$. Thus the test is determined by $t$. Reflection proves the other case. Among three nonempty color classes, at least two classes have one symbol when the flank capacity is at most four, and at least one does when it is five.
+\end{proof}
+
+\begin{lemma}[One-sided marks preserve projected privacy]\label{lem:one-sided}
+In the projected core $(x,B,C,y)$, take the coordinates at any independent set of its four sites. If the sending flank is absent, this report together with the full missing color in that direction has the same joint law in both secrets. The assertion also applies to any test of that color. For mutually independent standard core factors, the joint law of such reports is secret-independent when each core is asked for at most one direction. No arbitrary, correlated external or unprojected coordinate is included in this assertion.
+\end{lemma}
+\begin{proof}
+For a right mark, the largest possible inside views without $D$ are $AC$ and $B$. In the first, the reported pair is uniform on distinct colors and the missing color is the third in either secret. For $B$ the pair consisting of $B$ and the missing color is uniform on distinct colors in either secret. The left case is the reflection. For independent phases the joint augmented report is a product of these same laws, and any deterministic transformation of it preserves equality.
+\end{proof}
+
+The separate construction notes in the accompanying repository give an explicit example showing why arbitrary exterior coordinates cannot be adjoined.
+
+\begin{lemma}[Fixed colors and orientation after conditioning]\label{lem:aligned}
+Condition a four-vertex core on a positive event determined by the shares of an independent set whose vertices are outside and nonadjacent to the entire core. Its original projected colors still have the form of Lemma~\ref{lem:four}, with their original labels and orientation, and their phase is still uniform.
+\end{lemma}
+\begin{proof}
+The conditioned law still satisfies recovery and secrecy on the core. Its narrow inner support is a subset of the original diagonal. Lemma~\ref{lem:four} forces three effective symbols on each side and exactly three matching cells in its narrow secret. The old diagonal stays a full diagonal and cannot be the new wide secret, which needs six cells. The old left and right types agree with the physical $B$ and $C$ respectively in the wide secret. The new types must do the same, with the same labels, on the conditional supports. The conclusion follows from the uniformity in the lemma.
+\end{proof}

@@ -1,0 +1,23 @@
+cff-version: "1.2.0"
+message: "Please cite this preprint as follows."
+title: "Bounded-capacity secret sharing on paths: sharp locality and exact worst-case dealer randomness"
+version: "1.0.0"
+date-released: "2026-12-17"
+authors:
+  - family-names: Yamamoto
+    given-names: Keita
+license: [CC-BY-4.0, MIT]
+repository-code: "https://github.com/family36/secret-sharing-on-paths"
+keywords:
+  - secret sharing
+  - dealer randomness
+  - Rényi entropy
+  - path graphs
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Bounded-capacity secret sharing on paths: sharp locality and exact worst-case dealer randomness"
+  authors:
+    - family-names: Yamamoto
+      given-names: Keita
+  year: 2026

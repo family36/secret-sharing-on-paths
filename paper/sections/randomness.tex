@@ -1,0 +1,33 @@
+\section{Worst-case dealer randomness}\label{sec:cost}
+For $r\ge0$ define
+\[
+\M(3r+1)=6^r,\qquad
+\M(3r+2)=\M(3r+3)=2\cdot6^r.
+\]
+
+\begin{theorem}[Extremal randomness]\label{thm:extremal}
+For every $n\ge1$,
+\[
+\max_{c\in\F_n}\mu_{\rm unif}(c)=\M(n),
+\qquad
+\max_{c\in\F_n}h_\alpha(c)=\log_2\M(n)
+\quad\text{for every }\alpha\in[0,\infty].
+\]
+The same feasible capacity vector attains all these worst-case values. In particular the worst feasible capacity vector requires support size at least $\M(n)$ even when unequal tape weights are allowed.
+\end{theorem}
+
+Section~\ref{sec:lower} proves the matching lower bounds and gives optimal tables for the attaining vectors. The following construction gives a uniform scheme with at most $\M(n)$ tapes for each feasible vector. It need not be an optimal scheme for a particular vector.
+
+\input{sections/upper-construction}
+
+\subsection{Integer conclusion and proof of Theorem~\ref{thm:extremal}}
+Recall that $q$ counts permutation factors, $t=n-1-3q$ counts the remaining physical edges, and $b$ counts independent bit factors. Put $n=3r+1+j$ and $k=r-q$, so $t=3k+j$, where $j=0,1,2$ and $k\ge0$. Then $b\le\lfloor(12k+4j+1)/5\rfloor$. The five values for $k=0,1,2,3,4$ give $2^b\le6^k$ for $j=0$, and $2^b\le2\cdot6^k$ for $j=1$. Adding five to $k$ multiplies the numerator bound by $2^{12}<6^5$, so these bounds persist. For $j=2$ the five exponent bounds are $1,4,6,9,11$; only $k=1,3$ can exceed the target. The exponents for $k=5,\dots,9$ are $13,16,18,21,23$, which meet the target, and the same five-step argument applies. Reducing $b$ to $3$ or $8$ in the two exceptions therefore suffices. Multiplication by $6^q$ gives $\M(n)$. The displayed arithmetic is self-contained. The uniform witness bounds $h_\alpha(c)$ from above for every order, and the specific feasible vectors in Section~\ref{sec:lower} meet all the bounds, so each supremum is a maximum.
+
+\subsection{Unrestricted alphabets as a baseline}
+\begin{proposition}\label{prop:baseline}
+Without alphabet bounds the optimum for every Rényi order is $\lfloor n/2\rfloor$ bits, attained by a uniform dealer using $2^{\lfloor n/2\rfloor}$ tapes.
+\end{proposition}
+\begin{proof}
+Let $k=\lfloor n/2\rfloor$. After conditioning on fixed positive values of the preceding odd positions, the remaining path starts two positions after the last conditioned vertex. Its laws are a valid scheme by Section~\ref{sec:model}. By Lemma~\ref{lem:half} each observed odd position among $1,3,\dots,2k-1$ has conditional atom mass at most $1/2$. The joint projection therefore has maximum atom at most $2^{-k}$ in either secret. Any atom of $R$ maps to one of these atoms, so $H_\infty(R)\ge k$. Every Rényi entropy is at least $H_\infty$. Conversely use independent fair-bit stars centered at $2,4,\dots,2k$ for $n=2k+1$, or $k-1$ such stars and the final one-edge pad for $n=2k$. Vertices in two components of the edge cover get the pair of local shares. Each edge recovers in one local factor. Independent observations of the full path are functions of legitimate observations in mutually independent factors.
+\end{proof}
+The rates $1/2$ and $(\log_2 6)/3$ compare an optimum with unrestricted alphabets against a maximum over feasible bounded-capacity inputs. They do not predict the cost of each bounded input.

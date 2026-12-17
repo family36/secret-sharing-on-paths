@@ -1,0 +1,86 @@
+\subsection{Uniform upper bound: constructive factors}\label{sec:upper}
+We use the constructive side of the capacity criterion in Section~\ref{sec:feasibility}. We use the following local factors. A \emph{port} is a flank where a connector or tail meets a ternary core. Appendix~\ref{sec:local-proof} proves the feasibility constructions and their joint observation rules. All random factors used below are mutually independent at a fixed secret, except that a paired carrier contains its own core phases as part of one joint factor.
+
+The two recursive cuts are reversed using respectively a two-edge bit star and the five-vertex ternary factor. These remove respectively two and four original edges and cost one bit or one permutation. On each remaining body, allocate three distinct original edges to each four-vertex core, even when neighboring cores share a flank. Use the short-bridge and exterior constructions of the criterion. In particular the three-site bridge uses both full missing colors only if its capacity profile has threshold nine; the available central width does not decide that choice. For every length-two bridge with both facing flank capacities at least six, choose the one-bit direct edge, rather than any alternative that uses a missing-color transmission. Such an edge, and a one-edge exterior tail on a flank of capacity at least six, is a \emph{paid edge}. A shared vertex contributes no extra edge. A \emph{shared train} is a maximal chain of cores joined at shared flanks. A \emph{rail} is a maximal succession of paid edges whose intervening cores belong to a shared train. Contracting each train to a site gives an ordered path of links: paid edges join distinct trains (or meet a literal terminal), and positive-length nonrail links separate rails. In particular, a connector adjacent to a singleton rail meets its paid edge through a single shared train, without an intervening nonrail link.
+
+\begin{center}
+\begin{tabular}{p{.20\linewidth}p{.15\linewidth}p{.53\linewidth}}
+Factor & Random cost & Recovery, storage, and legal observation\\\hline
+Edge pad & one bit & Each end holds one bit; XOR recovers. An independent view sees at most one endpoint.\\
+Star & one bit & The center holds one bit and each leaf its masked copy; center and leaf cannot be read together.\\
+Full color & no new bit & Receiver holds one of three colors. On that edge, equality with the flank color distinguishes the narrow secret. Use the report of Lemma~\ref{lem:one-sided}.\\
+Conditional star & one bit & A width-five flank keeps a color plus one bit in two color classes; the center keeps a bit and a Boolean mark. The rule below specifies when the bit is omitted.\\
+Paired edges & one bit plus the band phases & Each exterior site carries a bit and each inner flank a color and a bit. Lemma~\ref{lem:carrier} checks the joint observations of the two sides.\\\hline
+\end{tabular}
+\end{center}
+The two recursive factors and the short bridges are specified separately in Appendix~\ref{sec:local-proof}.
+
+\paragraph{Maximum star cover.}
+In a long connector or tail, form the \emph{virtual route} by removing any flank with $a=0$ as in the capacity criterion. Keep its required centers, delete from consideration those centers and their neighbors, and take alternating vertices in each remaining interval of eligible internal vertices. Each such interval of length $\ell$ contributes $\lceil\ell/2\rceil$ centers. This gives a largest independent set of centers that includes the required ones. Replace incident edge pads at every chosen center by one star. For a legal view the leaves of the new star expose identical masked values, and the center cannot be read with a leaf. The original restriction of when a field may be omitted still depends on the permitted color report; filling the local mask coordinate and then dropping skipped coordinates does not add an observable field. Capacities do not increase, since a new center uses one bit in lieu of two.
+
+For a body without any cores, apply the same maximum star cover to its entire path, requiring every internal vertex of capacity three to be a center. The remaining vertices with two coordinates have room for four symbols. In particular $(2,4,2)$ uses a single two-edge star and two tapes, not two separate pads.
+
+If $m$ virtual edges are covered by $s$ stars and $u$ single-edge masks, then $m=2s+u$ and $u\le s+1$ by maximality: consecutive uncovered edges would permit their common internal vertex as another center. Thus $s+u\le\lfloor(2m+1)/3\rfloor$, which also gives a bound with the physical edge count in place of $m$. In particular the path of four physical edges $D-T-S-W-E$ cannot need three bits if a virtual edge was trimmed. If none was trimmed and $S$ is not required, the two stars centered at $T$ and $W$ are chosen and cost two bits. A four-edge connector charging three bits therefore has mandatory $S$ of capacity three, since internal vertices of capacity two were already split.
+
+\begin{lemma}[Direct carrier for paired edges]\label{lem:carrier}
+Suppose a band of $p\ge1$ shared cores is flanked by a paid edge on each side, joining the band to exterior sites $w_L,w_R$. The two edges can be supported using just one bit independent of the $p$ independent uniform core permutations, in addition to those core phases. Every edge of the resulting factor recovers the secret, and for every independent set on the band and the two exterior sites, the joint law of the observed colors and pads is secret-independent. An exterior site may be a literal terminal or may carry other independent factors.
+\end{lemma}
+\begin{proof}
+Write $A$ and $D$ for the outside flanks of the inner band. Let $e$ be the XOR of the signs of its core phases (odd sign encoded as one). Use the standard core coloring with wide secret zero, and add the bits
+\[
+(K,\ K\oplus s,\ K\oplus s\oplus e,\ K\oplus e)
+\]
+at $(w_L,A,D,w_R)$ with independent fair $K$. Each paid edge recovers by XOR, and core edges are unchanged. The flanks of the band use six symbols, its shared flanks use nine, and the two exterior sites use one bit each in this factor.
+
+Fix a legal independent view and condition on all its core color reports. Their joint law is secret-independent. At most one pad is observed on each side. If at most one pad is observed overall, it is fair by $K$. Otherwise write $t_L,t_R$ for the indicators that the observed pad sites are inner flanks. The left pad is fair independently of the pad difference $e\oplus s(t_L\oplus t_R)$. If some core is read at zero or one vertex, conditioning on its color leaves its sign fair: a single prescribed color fixes one coordinate and the two remaining orders have opposite parity. Independent core phases keep this sign fair conditional on all color reports. The pad difference is then fair. If every core is read at two vertices, the modes of Section~\ref{sec:lower} show that switching secrets while keeping the color reports fixed changes the sign of a core exactly when one of its flanks is unread. Each internal shared flank contributes twice and cancels. The total sign change is $(1-t_L)+(1-t_R)=t_L+t_R$ modulo two, precisely canceling the change of the masked term. Thus the conditional pad law is unchanged in every case.
+\end{proof}
+
+Pair successive paid edges within each rail from left to right, leaving its final edge independent if necessary. A rail of $k$ paid edges then costs $\lceil k/2\rceil$ bits. The bands used by the pairs have disjoint sets of phase variables. Every core \emph{inside} a paired band uses both ports on shared contacts or paid edges and sends no missing-color report outside it. A boundary core outside that band has its own phase and can keep its existing one-sided reports. The pair factor touches an outside core only via a pad at its facing site; it does not consume that outside phase. For every independent view, take the lawful color and required one-sided mark reports of each outside phase, the independent star reports, and the joint reports of the carrier factors. Lemma~\ref{lem:report-assembly} applies: inside a paired factor the pads and the phase reports are handled jointly, and selection of any remaining pad field depends only on the allowed color reports. In particular the parity-dependent arrangement does not assume independence of the left and right arms.
+
+\subsection{Physical edge charges and the exceptional geometries}
+Let $q$ be the number of permutation factors, including those for reversed ternary cuts. Set $t=n-1-3q$ and let $b$ count independent bit factors. The constructed tape count is $6^q2^b$. Put $\Delta=4t-5b$. The contributions, with the reserved core edges already removed, are as follows. The floor bound uses physical length when trimming can only decrease the virtual length.
+\[
+\begin{array}{l|c|c|c}
+\text{piece}&\text{edges}&\text{bits}&\text{charge bound}\\\hline
+\text{rail, }k\text{ paid edges}&k&\lceil k/2\rceil&4k-5\lceil k/2\rceil\\
+\text{nonrail, 1 edge}&1&0&4\\
+\text{nonrail, 2 edges}&2&\le1&3\\
+\text{nonrail, 3 edges}&3&\le2&2\\
+\text{nonrail, 4 edges}&4&\le3&1\\
+\text{nonrail, }m\ge5&m\ge5&\le\lfloor(2m+1)/3\rfloor&
+  \ge3\\
+\text{binary split}&2&1&3\\
+\text{ternary split}&1&0&4
+\end{array}
+\]
+For the longer nonrail lengths the expression increases by two when $m$ increases by three, and the initial values for $m=5,6,7$ are $5,4,3$. Only a singleton rail contributes $-1$; all other rails contribute at least two. For a coreless body the same star bound applies on the whole path, including the one-edge exception $\Delta=-1$.
+
+Distinct nonempty rails are separated by at least one positive-length nonrail connector. Charge each rail after the first to a separate preceding connector. Every body has $\Delta\ge-1$. A binary split contributes three units of extra charge and a ternary split contributes four, after reserving three of its four edges for its permutation. These cover both recursive children's possible deficits; in particular any split gives $\Delta\ge1$. Thus $5b\le4t+1$.
+
+No split, no body without cores, and no rail with more than one paid edge can enter either exceptional pair $(t,b)=(5,4),(11,9)$. A coreless path has $b\le\lfloor(2t+1)/3\rfloor$, giving at most three bits at $t=5$ and at most seven at $t=11$. For the last exclusion, one nonsingleton rail adds at least three units above the lower bound $-1$ obtained by charging all rails at $-1$. If there are $J$ singleton rails, the $J-1$ gaps already cost at least one charge each. Accordingly:
+\begin{itemize}
+\item At $(11,9)$ the charge is $-1$ with no slack. Exactly $J-1$ connectors have charge one and there is no extra positive-length tail or connector. Counting edges gives $J+4(J-1)=11$: three singleton rails and two four-edge connectors.
+\item At $(5,4)$ the charge is zero with one unit of slack. There may be one extra charge-one piece, or one separating connector of charge two in place of charge one. In the first case the edge count forces one singleton rail and one four-edge piece (either a tail or a connector into an otherwise unmarked shared train). In the second case the count forces two singleton rails with a single three-edge connector between them. These are the only possibilities.
+\end{itemize}
+The middle paid edge in the $(11,9)$ case joins two distinct cores, not a core and a terminal. Consequently the facing cores of the two four-edge links on either side of that edge are distinct even if the paths to the edge have shared-flank contacts. A change to one connector cannot force a transmission at the facing core of the other connector.
+
+\paragraph{Four-edge replacement.}
+Take $D-T-S-W-E$ oriented so $D$ is on the side of a neighboring singleton rail. In the difficult case $S$ is mandatory; $T,W\ge4$, and both actual core flanks have width at least five, since otherwise a virtual edge is trimmed. If $D$ has width five then $T\ge6$: otherwise $T$ is another mandatory center adjacent to $S$. The reflected statement holds at a core flank $E$ of width five. If $E$ is a literal terminal, it need only allow two symbols, not five. If $T\ge6$, send the full missing color from $D$ into $T$ and omit the $D$--$T$ pad. Use the star centered at $S$ on $T-S-W$. If $E$ is a terminal or a core flank of capacity at least six, retain the pad $W$--$E$. If $E$ is a core flank of capacity five, the ordinary pad would need six symbols at $E$, so instead send its full missing color to $W$ and omit the pad. This uses the same direction as the existing missing-color test and has $c(W)\ge6$ by the reflected mandatory-center argument. Each receiver of a full color has room for six symbols (the color and a bit). If $T=4$ or $5$, then $D\ge6$. Replace $D$--$T$ by a paid edge paired with the existing position on its rail; $T$ carries one bit from that factor and one from the independent star. Process the far side as in the preceding case. Count just the connector and the one neighboring old paid edge: before replacement they cost $3+1$ bits; afterward the center star, at most one far-side pad, and the original or paired edge factor cost at most $1+1+1$. In the larger exception the unchanged connector's bits are not part of this comparison.
+
+\paragraph{Three-edge replacement.}
+Let $D-T-S-E$ be between two singleton rails. Both facing flanks have width at least five, else a virtual edge is trimmed. At least one of $T,S$ has width at least four, since an internal two would be split and an adjacent pair of threes would be a core. There are three cases up to reflection:
+\begin{enumerate}
+\item Both flanks have width at least six. Orient so $S\ge4$. Pair the new edge $S$--$E$ with the paid edge on its right rail; use an independent star centered at $T$ on $D-T-S$. Then $S$ holds two bits.
+\item A width-five flank has a neighbor of width at least six. Orient to $D=5$ and $T\ge6$. Place the full missing color at $T$ and a single star centered at $S$ on $T-S-E$. The star is unconditional for $E\ge6$; for $E=5$ use the criterion's conditional flank pad and missing-color mark at $S$, keeping the same skip rule. The opposite profile has two information classes, so $S\ge4$ when $E=5$. $T$ has room for the full color and one bit.
+\item A width-five flank has a neighbor of width at most five, with neither side covered by the preceding case. Orient to $D=5$, $T=4$ or $5$. This forces $T$ as a center. The opposite flank $E$ has width at least six, since otherwise both neighboring centers would be mandatory, and $S\ge4$ by the nonadjacency rule for mandatory centers. Keep the conditional star centered at $T$ on $D-T-S$. Pair $S$--$E$ with the existing position on the right rail; again $S$ holds at most two bits.
+\end{enumerate}
+The region of the three-edge replacement contains the connector and two old paid edges, initially four bits. In case 1 the star and the paired-edge factor use two bits and the untouched edge one. In case 2 the two old paid edges and the sole star use three. In case 3 one old paid edge, the conditional star and the paired-edge factor use three.
+
+\paragraph{Conditional-star rule.}
+In the construction of a width-five flank, designate a color $i$ to have only one glyph. The flank holds its color $y$ and keeps the leaf pad only for $y\ne i$. The star center carries the bit and the Boolean test of the outgoing missing color. When $y=i$, test zero denotes the wide secret and test one the narrow secret. When $y\ne i$ and the test is one, the secret is wide. In the remaining case both pads are present and their XOR returns the secret. The other star edge has both pads and recovers by XOR. Any independent view never sees center and leaf together. The center bit is fair, or the common masked bit of the leaves is fair; whether the special leaf's copy is omitted depends only on its own permitted color report. Conditional on the observed lawful core reports, this bit's distribution does not depend on the secret. A full missing color replacing a pad recovers instead by testing whether it equals the facing flank's color: they coincide exactly in the narrow secret.
+
+\paragraph{Compatibility of the replacements.}
+The new edges to $T$ or $S$ used by a replacement may serve as paid edges for Lemma~\ref{lem:carrier}: the adjacent internal site is simply its exterior site. They are not counted in the initial rail decomposition.
+In all rows the opposite side of any newly transmitting core meets a shared flank, a paid edge, or no exterior vertex. A full-color substitution at a width-five flank maintains its existing sending direction. A newly paired carrier only uses phase variables of a shared train with no outgoing color reports; its exterior sites can have other coordinates. After the replacement, each edge is still decoded by a local factor. Each independent view satisfies the conditions of Lemma~\ref{lem:report-assembly}: the conditional star selects coordinates from its lawful color reports, the ordinary stars and pads use independent masks, and each new carrier uses the joint law of Lemma~\ref{lem:carrier}. This proves simultaneous secrecy without adding an independence assumption across the two ends of a carrier.
+
+The accompanying construction notes give an explicit nine-vertex replay of this four-edge substitution.

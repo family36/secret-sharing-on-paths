@@ -1,0 +1,59 @@
+\section{Feasibility and the sharp window length}\label{sec:feasibility}
+
+\begin{theorem}[Feasibility and sharp locality]\label{thm:locality}
+For a binary secret and an arbitrary nonnegative integer capacity word, feasibility is given by conditions (F1)--(F5) below. It is equivalent to feasibility of all contiguous windows with at most twelve vertices. Capacities may first be clipped at nine. Both twelve and nine are sharp for these two assertions, respectively.
+\end{theorem}
+
+\paragraph{(F1) Bounds and reductions.}
+For a singleton the capacity must be at least one. On a longer path each capacity must be at least two. Delete an internal vertex of capacity two, dividing the capacities of the two neighboring new endpoints by two and rounding down. Alternatively, delete a triple of consecutive internal vertices of capacity three, dividing the two neighboring capacities by three and rounding down. Each deletion separates the test into its two residual paths. Repeat until neither rule applies. An isolated singleton produced by cuts on both sides is divided on each such side: successive divisions give $\lfloor c/(d_1d_2)\rfloor$. Each cut is equivalent to the conjunction of the two child tests. Because each child is shorter, any sequence of eligible cuts terminates and gives the same feasibility verdict; the residual pieces need not coincide.
+
+\paragraph{(F2) Cores and coreless pieces.}
+In a residual piece (where neither cut is eligible), a core is a pair of consecutive internal vertices of capacity three, together with their immediate left and right flanks. Each flank must allow at least three symbols. Consecutive core pairs do not overlap. A bridge consists of the vertices strictly between consecutive pairs, hence includes the two facing flanks (which can coincide). If there are no core pairs, cover the two edges at each internal vertex of capacity three by one star, and cover unassigned edges individually. Those stars are edge-disjoint. For the worst-case randomness bound we maximize the set of star centers, as specified in Section~\ref{sec:upper}.
+
+\paragraph{(F3) Shared and short bridges.}
+For a bridge of length one the shared vertex has capacity at least nine. For length two the facing capacities dominate one of $(3,9)$, $(5,8)$, $(6,6)$ or its reversal, coordinatewise. The length-three test, with rows and columns indexed by the facing capacities, is the following minimum central capacity:
+\[
+\begin{array}{c|ccc}
+ &3\text{--}4&5&\ge6\\ \hline
+3\text{--}4&9&9&6\\
+5&9&7&4\\
+\ge6&6&4&2
+\end{array}
+\]
+\paragraph{(F4) Long bridges and exterior tails.}
+For a longer bridge, classify each flank by its capacity as $(d,a)=(3,0)$ for capacities three or four, $(2,1)$ for five, and $(1,1)$ for at least six. The adjacent bridge vertex must have capacity at least $2d$. Form an auxiliary path by omitting a flank precisely when $a=0$. The neighbor next to a trimmed flank is an auxiliary endpoint and cannot be a star center there, but it still has to pass the $2d$ test. On this auxiliary path, an internal vertex next to a flank is a required star center if its capacity is less than $2(d+a)$; any other internal vertex of capacity at most three is also a required center. Required centers may not be adjacent. For an exterior tail, use the same rule at the core end when there are at least two vertices outside its flank. With just one exterior vertex, the minimum is three next to a flank of capacity $3$--$5$, and two next to a wider flank.
+
+\paragraph{(F5) Forced directions.}
+Count forced transmissions out of each core. A flank of capacity at most five followed by another vertex forces a transmission on that side. A length-two bridge of exact pair $(5,8)$ or $(8,5)$ additionally forces a \emph{conditional transmission} from the capacity-eight side: its report is recovered on the opposite flank whenever that flank is not in its distinguished color class. Every core may have at most one forced direction.
+
+The conditions above decide existence. Constructive rules, including the choice of scheme for a three-site bridge, are given separately in Appendix~\ref{sec:local-proof}; the tape-saving choices in Section~\ref{sec:upper} are not additional feasibility conditions.
+
+\paragraph{One reduction proof.}
+For the capacity-two cut, the middle share is a fair bit by Lemma~\ref{lem:half}. Comparing possible middle values for each fixed neighboring glyph under the two secrets shows that each neighbor determines the same bit $K$ with middle share $K\oplus s$. For the left half, condition on the value of $K$ read at the right neighbor. Its distance from the entire left half is at least two. Choose the nonempty branch with fewer left endpoint glyphs; that alphabet has size at most half the original, rounded down, because the two $K$-classes of the left endpoint are disjoint. The right half is analogous, and the two necessary cuts need not choose the same bit value. Conversely attach an independent fresh bit to both endpoint glyphs, and give the removed middle vertex its masking by the secret. Any independent view reads only one masked version or identical copies of the unmasked bit. This proves sufficiency for the cut.
+
+\paragraph{Obstruction bookkeeping.}
+Once the local rules are proved, a failure away from a capacity-reduced exterior endpoint has a certificate of the following size. The outer vertices in these certificates are used for recovery or conditioning; their numerical capacities need not be bounded.
+\begin{center}
+\begin{tabular}{p{0.57\linewidth}r}
+\hline
+Failure type & Max.\ length\\\hline
+Short bridge & 9\\
+Insufficient adjacent capacity on a long bridge or tail & 6\\
+Collision involving one width-five boundary & 7\\
+Collision involving two width-five boundaries & 10\\
+Two forced directions: zero, one, or two conditional transmissions & 6,\ 9,\ 12\\\hline
+\end{tabular}
+\end{center}
+Each surviving piece is an interval of the original path. A split divides only newly exposed ends, and a retained endpoint never becomes internal again. Another division at a given vertex can occur only if a cut abuts it from the other side and leaves it a singleton. Thus a nonsingleton end has been divided at most once, and a singleton at most once from each side.
+
+For the rows in the table the two outer vertices supply recovery or conditioning, but the numerically constrained sites are internal. A short bridge of length $\ell$ keeps the three remaining sites of each adjoining core, hence $6+\ell$ sites; its bounds concern the facing flanks or the bridge center. The six-vertex witness keeps a core and the two sites following its facing flank, testing the first of the two sites. The seven-vertex collision witness keeps the core and $T,S,W$; with a second width-five boundary the ten-vertex witness keeps both cores and the two intervening centers. In either collision the widths used in the argument are those at the centers and facing flanks. For two forced directions keep the central core and its two receiving sites; each conditional transmission calls for the other three sites of its neighboring core, giving $6+3j$ for $j$ conditional transmissions. Hence increasing either outer capacity back to its original value cannot remove any of these failures.
+
+The remaining failures have a certificate of length at most five with only one numerically constrained end: a deficient singleton, an edge with capacity below two at one end, a four-vertex core with a flank below three, or a core with its sole exterior neighbor of width two next to a flank of width three to five. In the last certificate that flank is an internal vertex of the five-site window. An initial capacity below two at an interior vertex is likewise certified by an incident edge. No upper bound on the opposite end is needed. If the deficient end had been divided, restore the deleted block and one further vertex on that side. The restored block then has its original capacities and is an eligible internal split inside this larger window. The necessity of that split recovers the deficient end; this adds at most four vertices and gives a window of at most nine. For a singleton restore the corresponding block and one further vertex on each side that caused a division. Apply the splits in their original order: after the first, the singleton and the opposite restored vertex still bracket the second block. This recovers both divisions in at most $1+4+4=9$ vertices. Every failure thus occurs in an original window. Conversely, any valid scheme restricts to every such window.
+
+Clipping originally large capacities at nine does not change any internal test or reduction site. A clipped endpoint of a nonsingleton retains at least three after its one division, and a clipped singleton retains at least one even after two divisions by three. For example, $(3,3,3,9,3,3,3)$ is feasible by sharing a flank between two independent cores. Replacing its nine by eight is impossible by the shared-flank bound in Appendix~\ref{sec:short-proof}. The clipping threshold cannot be lowered. The word
+\[
+(3,3,3,5,8,3,3,8,5,3,3,3)
+\]
+is impossible: its middle core is forced to transmit in both directions. Deleting its leftmost vertex leaves the tail $(3,3,5)$ before the width-eight facing flank, with only the middle site required as a center. The flank sends nothing toward that tail; the remaining bridge is $(8,5)$. This window meets all five conditions. Reflection handles deletion of the rightmost vertex. Every proper interval is a restriction of one of these feasible windows. Every induced subgraph on at most eleven vertices is a disjoint union of such intervals; independently share the same bit on its components to retain joint secrecy.
+
+The necessity and sufficiency of all reduction and local rules are proved in Appendix~\ref{sec:local-proof}. This yields a linear-time decision in the number of vertices after clipping: check windows of length twelve (or the whole path if shorter). On a longer path every shorter window is contained in a window of length twelve. The finite window computation concerns existence, not optimization of the full capacity word.

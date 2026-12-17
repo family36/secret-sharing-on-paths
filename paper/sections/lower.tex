@@ -1,0 +1,44 @@
+\section{A lower bound for arbitrary dealer probabilities}\label{sec:lower}
+
+\subsection{Shared cores and the joint phase law}
+Let $r$ four-vertex cores be arranged in a path of $3r+1$ vertices; consecutive cores share the right flank $D_i$ of one with the left flank $A_{i+1}$ of the next. Set $\pi_i=(x_i,y_i,3-x_i-y_i)\in S_3$. The triple represents an ordering of the three colors. In the notation of Lemma~\ref{lem:four}, a legal local observation can read:
+\[
+\begin{array}{c|c|c}
+\text{mode}&\text{vertices}&\text{phase change between equal reports in opposite secrets}\\\hline
+0&A_i,D_i&1\\
++&A_i,C_i&\beta_i\ \text{(swap last two coordinates)}\\
+-&B_i,D_i&\alpha_i\ \text{(swap first and last coordinates)}
+\end{array}
+\]
+The reports are the respective end colors and/or inner symbols. Each mode is injective on phases for a fixed secret, and the changes are involutions, independent of the orientation $\sigma_i$. Across a shared flank the union is independent precisely when mode $+$ on its left occurs if and only if mode $-$ occurs on its right: either both read the shared vertex (which supplies both local colors), or both read its two nonadjacent neighbors.
+
+Use all-zero modes as a neutral observation, so the two joint phase laws coincide. Also use one initial $-$, one final $+$, and a single adjacent pair $+,-$ at each seam, otherwise using mode zero. These legal observations force invariance under
+\[
+\alpha_1,\quad \beta_i\alpha_{i+1}\ (1\le i<r),\quad \beta_r.
+\]
+If $\alpha_i$ is generated, its conjugate by $\beta_i\alpha_{i+1}$ is the other transposition $\beta_i\alpha_i\beta_i$ on coordinate $i$. These two generate all permutations there, so $\beta_i$ and then $\alpha_{i+1}$ can be generated. The final $\beta_r$ completes the group $S_3^r$. Its action on phase words is transitive; every word therefore has probability $6^{-r}$ in both secrets. In general, when a family of legal reports proves invariance under generators of a transitive action on a finite phase set, any two phase probabilities agree. The substantive step here is that these generators come from legal observations, not from a symmetry assumed of the encoder.
+
+\subsection{A binary tip doubles the joint phase space}
+Attach a capacity-two vertex $H$ after $D_r$. It is nonconstant by Lemma~\ref{lem:half}. For each $D_r$ symbol, edge recovery forces two different deterministic tip values in the two secrets. Thus $K=H\oplus s$ is read from $D_r$ alone. Write $p_s(\pi,h)$ for the joint law of phase word and tip value. The neutral observation can also read $K$, giving $p_0(\pi,h)=p_1(\pi,h\oplus1)$. The initial $-$ and all internal pairs $+,-$ still read $D_r$, so comparing them with the neutral observation gives the same left and internal generators with no flip of $h$. The final $+$ omits $D_r$ and may include the physical tip $H$: its distance from $C_r$ is two. Comparing this observation with the neutral one gives the final generator $(\beta_r,1)$, where $1$ flips $h$. As before all earlier components and $(\alpha_r,0)$ are generated. The product $(\alpha_r,0)(\beta_r,1)$ has cube $(1,1)$, the pure flip, since the product of the two transpositions has order three. The resulting action is transitive on $S_3^r\times\{0,1\}$. Thus $p_s(\pi,h)=1/(2\cdot6^r)$ in each secret.
+
+\subsection{Extremal vectors and entropy}
+For $r\ge1$, write $V_r$ for $r-1$ repeats of $(3,3,9)$ in order. The lower-bound vectors at lengths $3r+1,3r+2,3r+3$ are
+\[
+(3,V_r,3,3,3),\qquad
+(3,V_r,3,3,6,2),\qquad
+(3,V_r,3,3,6,2,2).
+\]
+The first two carry the forced uniform projections above; for the third, restrict to the second vector. For each fixed secret these projections are deterministic functions of $R$. An atom of $R$ therefore has mass at most $1/\M(n)$, proving $H_\infty(R)\ge\log_2\M(n)$ and the same lower bound for every Rényi order. Moreover the projection has $\M(n)$ values; for uniform $N$ tapes each probability is a multiple of $1/N$, so $\M(n)\mid N$ for these vectors.
+
+To attain the bounds, sample the $r$ phases independently and uniformly; use the displayed four-vertex form with $\sigma=0$ and place the pair of colors at shared flanks. If needed, append one independent bit $K$ using a one-edge factor $(K,K\oplus s)$ or a two-edge star $(K,K\oplus s,K)$, adding the first coordinate to the old right flank. Each factor hides the secret on each of its independent sets and recovers it on each of its edges. Their independent composition therefore has both properties for the full path. For $n=1,2,3$ the attaining vectors are $(1),(2,2),(2,2,2)$, with costs one, two, and two tapes, respectively, by Lemma~\ref{lem:half} and the elementary bit constructions.
+
+
+\begin{corollary}[Classical conditional-entropy cost]\label{cor:conditional-cost}
+For any prior on the secret bit, the maximum over $c\in\F_n$ of the infimum of $H(X\mid S)$ over schemes for $c$ is $\log_2\M(n)$.
+\end{corollary}
+\begin{proof}
+On each attaining vector with $n\ge4$, for either fixed secret the uniform projection described above is a deterministic function of the full shares $X$. Hence $H(P_s)\ge\log_2\M(n)$ for each secret $s$. Averaging with its prior gives the same lower bound for $H(X\mid S)$, also when one secret has prior probability zero. The length-one case is zero; the length-two and length-three attaining vectors force a fair binary share at a vertex incident to an edge by Lemma~\ref{lem:half}. Its law is the same in both secrets. For every feasible vector the uniform construction uses at most $\M(n)$ indices and $H(X\mid S)\le H(R)$. Combining both directions proves the statement. It does not equate the two infima at each capacity vector.
+\end{proof}
+
+\paragraph{An individual word need not attain the worst-case bound.}
+For $c=(3,3,3,9,9,3,3,3)$ the standard upper construction uses two core phases and one pad, hence $72$ tapes. Instead use the $(3,9)$ bridge in Appendix~\ref{sec:short-proof}, leaving the fourth vertex with three symbols. Two independent uniform phases now give a $36$-tape scheme. The joint phase argument at the start of that appendix applies to two cores linked by an edge and forces $36$ equiprobable phase pairs in any scheme. Thus this particular word has $\mu_{\rm unif}(c)=36$ and $h_\alpha(c)=\log_2 36$ for every order, whereas $\M(8)=72$.
