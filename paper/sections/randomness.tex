@@ -20,8 +20,15 @@ Section~\ref{sec:lower} proves the matching lower bounds and gives optimal table
 
 \input{sections/upper-construction}
 
+\begin{lemma}[Uniform construction budget]\label{lem:construction-budget}
+For every $c\in\F_n$ there is a uniform construction with $6^q2^b$ tapes for integers $q,b\ge0$. With $t=n-1-3q\ge0$, its budget satisfies $5b\le4t+1$ and $(t,b)\notin\{(5,4),(11,9)\}$.
+\end{lemma}
+\begin{proof}
+The factors above give the construction and its secrecy rules. Appendix~\ref{sec:upper-accounting} proves the charge bound and the one-bit replacements needed for the two exceptions, without changing $q$.
+\end{proof}
+
 \subsection{Integer conclusion and proof of Theorem~\ref{thm:extremal}}
-Recall that $q$ counts permutation factors, $t=n-1-3q$ counts the remaining physical edges, and $b$ counts independent bit factors. Put $n=3r+1+j$ and $k=r-q$, so $t=3k+j$, where $j=0,1,2$ and $k\ge0$. Then $b\le\lfloor(12k+4j+1)/5\rfloor$. The five values for $k=0,1,2,3,4$ give $2^b\le6^k$ for $j=0$, and $2^b\le2\cdot6^k$ for $j=1$. Adding five to $k$ multiplies the numerator bound by $2^{12}<6^5$, so these bounds persist. For $j=2$ the five exponent bounds are $1,4,6,9,11$; only $k=1,3$ can exceed the target. The exponents for $k=5,\dots,9$ are $13,16,18,21,23$, which meet the target, and the same five-step argument applies. Reducing $b$ to $3$ or $8$ in the two exceptions therefore suffices. Multiplication by $6^q$ gives $\M(n)$. The displayed arithmetic is self-contained. The uniform witness bounds $h_\alpha(c)$ from above for every order, and the specific feasible vectors in Section~\ref{sec:lower} meet all the bounds, so each supremum is a maximum.
+Use the budget of Lemma~\ref{lem:construction-budget}, where $q$ counts permutation factors, $t=n-1-3q$ counts the remaining physical edges, and $b$ counts independent bit factors. Put $n=3r+1+j$ and $k=r-q$, so $t=3k+j$, where $j=0,1,2$ and $k\ge0$. Then $b\le\lfloor(12k+4j+1)/5\rfloor$. The five values for $k=0,1,2,3,4$ give $2^b\le6^k$ for $j=0$, and $2^b\le2\cdot6^k$ for $j=1$. Adding five to $k$ multiplies the numerator bound by $2^{12}<6^5$, so these bounds persist. For $j=2$ the five exponent bounds are $1,4,6,9,11$; only $k=1,3$ can exceed the target. The exponents for $k=5,\dots,9$ are $13,16,18,21,23$, which meet the target, and the same five-step argument applies. At $k=1,3$ the excluded budgets $(3k+2,b)=(5,4),(11,9)$ mean $b\le3,8$, respectively, which also meet the target. Multiplication by $6^q$ gives $\M(n)$. The displayed arithmetic is self-contained. The uniform witness bounds $h_\alpha(c)$ from above for every order, and the specific feasible vectors in Section~\ref{sec:lower} meet all the bounds, so each supremum is a maximum.
 
 \subsection{Unrestricted alphabets as a baseline}
 \begin{proposition}\label{prop:baseline}

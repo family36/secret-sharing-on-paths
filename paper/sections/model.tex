@@ -4,7 +4,7 @@ Let $n\ge1$ and write $P_n$ for the path with vertices $1,\dots,n$ and adjacent 
 \item the pair projections of $P_0$ and $P_1$ onto each edge have disjoint supports;
 \item the projections of $P_0$ and $P_1$ onto every independent set $I$ coincide, including when $I$ meets distant parts of the path.
 \end{enumerate}
-Checking the second condition on maximal independent sets suffices, by marginalization. Capacities and the path are fixed input; the share maps and decoders are not. Let $\F_n$ denote the feasible capacity vectors. For $c\in\F_n$, let $\mu_{\rm unif}(c)$ be the least number of equally probable dealer tapes. For $\alpha\in[0,\infty]$, let $h_\alpha(c)$ be the infimum of the base-two Rényi entropy of $R$ over all schemes for $c$. For $0<\alpha<\infty$, $\alpha\ne1$, the convention is
+Checking the second condition on maximal independent sets suffices, by marginalization. On an induced subgraph, including a disconnected one, feasibility means the same two conditions with the inherited capacities and with its own edges and independent sets. Capacities and the path are fixed input; the share maps and decoders are not. Let $\F_n$ denote the feasible capacity vectors. For $c\in\F_n$, let $\mu_{\rm unif}(c)$ be the least number of equally probable dealer tapes. For $\alpha\in[0,\infty]$, let $h_\alpha(c)$ be the infimum of the base-two Rényi entropy of $R$ over all schemes for $c$. For $0<\alpha<\infty$, $\alpha\ne1$, the convention is
 \[
  H_\alpha(R)=\frac{1}{1-\alpha}\log_2\sum_{u:\,p_u>0}p_u^\alpha,\qquad p_u=\Pr(R=u).
 \]
@@ -14,13 +14,7 @@ Order one is Shannon entropy. The two limiting orders are
 \]
 We use $H_0(R)\ge H_\alpha(R)\ge H_\infty(R)$, allowing infinite values.
 
-\begin{lemma}[Uniformization for feasibility]\label{lem:rational}
-Allowing arbitrary real probabilities does not change $\F_n$.
-\end{lemma}
-\begin{proof}
-Fix the positive supports $T_s$ of complete share rows in an arbitrary scheme. They are finite, with at most $\prod_i c_i$ rows each even when the dealer has countably many possible values. Equality on each independent-set projection and normalization in each secret give a linear system with integer coefficients and right-hand side, in the variables $p_{s,t}$ for $t\in T_s$. The system has a strictly positive solution. Gaussian elimination gives a rational particular solution and a rational basis of the homogeneous kernel. Approximating the real free parameters by rationals yields a strictly positive rational solution, since the number of coordinates is finite. The fixed supports preserve recovery and capacity. Repeat row $t$ exactly $Np_{s,t}$ times for a common denominator $N$ of both distributions. Number the copies separately for each secret and use the same uniform index to generate either list. Conversely, uniform tapes are allowed in the real-probability model.
-\end{proof}
-This transformation preserves feasibility, not the optimum cost or any specified tape count.
+Feasibility is unchanged if the dealer must use uniform tapes. Fix the finite positive row support of each secret. Normalization and equality of the independent-set marginals form a rational linear system for the positive row weights. A strictly positive real solution can be approximated by a positive rational one in the same affine solution space, using a rational particular solution and kernel basis. Clearing denominators then gives a common tape count with the required row multiplicities in each secret. The fixed supports preserve recovery and capacity. This does not preserve any specified tape count or entropy.
 
 \begin{lemma}[An atom at a nonisolated vertex]\label{lem:half}
 A positive-probability symbol at any vertex incident to an edge has probability at most $1/2$.

@@ -40,11 +40,52 @@ In the projected core $(x,B,C,y)$, take the coordinates at any independent set o
 For a right mark, the largest possible inside views without $D$ are $AC$ and $B$. In the first, the reported pair is uniform on distinct colors and the missing color is the third in either secret. For $B$ the pair consisting of $B$ and the missing color is uniform on distinct colors in either secret. The left case is the reflection. For independent phases the joint augmented report is a product of these same laws, and any deterministic transformation of it preserves equality.
 \end{proof}
 
-The separate construction notes in the accompanying repository give an explicit example showing why arbitrary exterior coordinates cannot be adjoined.
+Here the qualifier ``projected'' is essential: the argument establishes privacy only for the listed colors and permitted one-sided supplement, not for an arbitrary enlargement by other actual glyph coordinates.
+
+\begin{lemma}[Composition of the constructed local factors]\label{lem:report-assembly}
+Fix an independent view $I$. For each individual core factor, take its projected colors observed in $I$, augmented by at most one missing color on a side whose sending flank is not observed. Assume those phases are sampled independently. Take any other independent blocks as joint factors, including every internal phase and pad in such a block. Suppose their untrimmed reports on $I$ have the same law in both secrets and each factor is sampled independently of the individual core factors and the other factors. If the assembly rules, including omissions, are functions of these reports alone, the full view has the same law in both secrets.
+\end{lemma}
+\begin{proof}
+Let $Y$ be the tuple of augmented individual-core reports. Lemma~\ref{lem:one-sided} gives it a common law. For each fixed $Y=y$, the chosen coordinates of the other factors are determined by the visible reports and the assembly rule. Their untrimmed reports have the same joint law in both secrets conditional on $Y=y$, by independence of the factors. The full view is a deterministic function of inputs with the same joint law. This does not require independence among coordinates of one report: any correlated phases and pads belong to one such joint factor.
+\end{proof}
 
 \begin{lemma}[Fixed colors and orientation after conditioning]\label{lem:aligned}
 Condition a four-vertex core on a positive event determined by the shares of an independent set whose vertices are outside and nonadjacent to the entire core. Its original projected colors still have the form of Lemma~\ref{lem:four}, with their original labels and orientation, and their phase is still uniform.
 \end{lemma}
 \begin{proof}
 The conditioned law still satisfies recovery and secrecy on the core. Its narrow inner support is a subset of the original diagonal. Lemma~\ref{lem:four} forces three effective symbols on each side and exactly three matching cells in its narrow secret. The old diagonal stays a full diagonal and cannot be the new wide secret, which needs six cells. The old left and right types agree with the physical $B$ and $C$ respectively in the wide secret. The new types must do the same, with the same labels, on the conditional supports. The conclusion follows from the uniformity in the lemma.
+\end{proof}
+
+\subsection{Phase modes and joint uniformity}\label{sec:phase-modes}
+Write $\pi_i=(x_i,y_i,z_i)\in S_3$ for the ordered color triple of core $A_i,B_i,C_i,D_i$. Three independent views each determine its phase when the secret is fixed:
+\[
+\begin{array}{c|c|c}
+\text{mode}&\text{vertices}&\text{phase change for an equal report}\\\hline
+0&A_i,D_i&1\\
++&A_i,C_i&\beta_i\ \text{(swap last two coordinates)}\\
+-&B_i,D_i&\alpha_i\ \text{(swap first and last coordinates)}
+\end{array}
+\]
+The flank glyphs are projected to their respective colors. The changes are involutions: for example, mode $+$ at phase $(x_i,y_i,z_i)$ reports $(x_i,y_i)$ in the wide secret and $(x_i,z_i)$ in the narrow secret. Thus the same swaps apply whether that core is wide at secret zero or at secret one.
+
+\begin{lemma}[Transitive transports]\label{lem:transitive-transport}
+Let two laws on a finite set $\Omega$ have equal projected report laws for each allowed observation $v$. If its two report maps are injective with the same image, let $T_v$ be the first map followed by the inverse of the second on that image. If the permutations $T_w^{-1}T_v$ generate a transitive action on $\Omega$, both laws are uniform.
+\end{lemma}
+\begin{proof}
+Writing $Q_s$ for the two laws, equality and injectivity give $Q_1=(T_v)_*Q_0$ for every $v$. Thus $Q_0$ is invariant under every $T_w^{-1}T_v$ and under the generated group. Transitivity makes all its point masses equal, and a permutation sends the uniform law to itself.
+\end{proof}
+
+\begin{lemma}[Joint phase uniformity]\label{lem:phase-uniform}
+In any perfect scheme, consider an ordered chain of $r$ ternary cores in which successive cores either share a facing flank or have their distinct facing flanks joined by an edge. The joint law of their phases is uniform on all $6^r$ words in either secret. The same conclusion holds for two cores with one intervening site between their facing flanks.
+\end{lemma}
+\begin{proof}
+Partition the chain into maximal shared trains, counting a single core as a train. Across a shared contact, modes are compatible precisely when the left one is $+$ if and only if the right one is $-$. Then either both read the shared flank (use both projected colors there), or both read its nonadjacent neighbors. Across a direct joining edge it is enough to omit either facing flank.
+
+Fix one train, on indices $a$ through $b$. In each earlier train use only a final $+$, with all other modes zero. In each later train use only an initial $-$, with all other modes zero. These choices omit the relevant flank at every direct edge. In the selected train use all zero modes, or change to an initial $-$, a final $+$, or a single adjacent pair $+,-$ at an internal contact. Every resulting view is independent. The two cores with one intervening site can be treated as two singleton trains: these views are still legal because their facing flanks are at distance two.
+
+For each view the report map in either secret is injective on the full phase-word space (assign mass zero to any initially absent word). The coordinatewise swaps in the table match the two formal report maps, so their images agree on the abstract space. At a shared flank the map uses only the two colors read from its actual glyph; it does not assert that the phases determine the entire glyph. Comparing each view with the all-zero choice on the selected train cancels the external swaps. Thus differences of phase transports include
+\[
+ \alpha_a,\qquad \beta_j\alpha_{j+1}\ (a\le j<b),\qquad \beta_b .
+\]
+Starting with $\alpha_a$, conjugate each available $\alpha_j$ by $\beta_j\alpha_{j+1}$ to obtain the distinct transposition $\beta_j\alpha_j\beta_j$ on coordinate $j$. The two transpositions generate $S_3$ there; isolating $\beta_j$ also gives $\alpha_{j+1}$. The final $\beta_b$ completes the independent $S_3$ actions on the train. Without that final generator, the same argument gives the first $b-a$ actions and $\alpha_b$ at the last core, which fixes its right color. Varying the selected train gives the full product action, so Lemma~\ref{lem:transitive-transport} proves uniformity in both secrets.
 \end{proof}
