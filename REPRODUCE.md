@@ -8,7 +8,16 @@ python -E -B -X utf8 verify/replay_capacity_regressions.py
 python -E -B -X utf8 support/audit-ii/free_path_upper_bound_unified.py
 ```
 
-The finite checks cover exact edge recovery and joint secrecy for selected explicit tables, the 12-vertex obstruction and selected regressions, and agreement of three planners on 146,110 capacity inputs. The planners share mathematical ingredients, and their agreement is not an independent proof on every input.
+The finite checks cover exact edge recovery and joint secrecy for selected explicit tables (including all 11 directed layouts with two or three cores), the 12-vertex obstruction and selected regressions, and agreement of three planners on 146,110 capacity inputs. The planners share mathematical ingredients, and their agreement is not an independent proof on every input.
+
+Direct sharpness check for the 12-vertex feasibility window:
+
+```sh
+python -E -B -X utf8 support/research/obstruction/binary_paths.py
+python -E -B -X utf8 support/research/obstruction/binary_paths.py --witness 3 3 3 5 8 3 3 8 5 3 3 3
+```
+
+The first command checks the decision criterion on all 77 proper nonempty interval occurrences of the obstruction and directly replays 144-tape schemes for both 11-vertex windows. The second reports the full 12-vertex interval as the shortest forbidden window.
 
 Optional bounded search (OR-Tools 9.15.6755, in a separate Python environment):
 

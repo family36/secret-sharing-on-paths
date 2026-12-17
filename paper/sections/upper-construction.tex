@@ -15,6 +15,20 @@ Paired edges & one bit plus the band phases & Each exterior site carries a bit a
 \end{center}
 The two recursive factors and the short bridges are specified separately in Appendix~\ref{sec:local-proof}.
 
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}ll@{}}
+Core and outgoing report &
+  $A-B-C-D\ \xrightarrow{\ M_R\ }\ T$\\[2pt]
+Paired carrier &
+  $w_L-A-\underbrace{\cdots}_{\text{shared train}}-D-w_R$\\[-1pt]
+Added bits in that order &
+  $K,\ K\oplus s,\ K\oplus s\oplus e,\ K\oplus e$
+\end{tabular}
+\caption{A missing color can leave a core through one flank. In the separate paired-carrier construction, $A,D$ are the outer flanks of a shared train, $e$ is its joint phase parity, and the two outside edges share one mask $K$. The four added bits are one joint factor, not four independent bits.}
+\label{fig:upper-factors}
+\end{figure}
+
 \paragraph{Maximum star cover.}
 In a long connector or tail, form the \emph{virtual route} by removing any flank with $a=0$ as in the capacity criterion. Keep its required centers, delete from consideration those centers and their neighbors, and take alternating vertices in each remaining interval of eligible internal vertices. Each such interval of length $\ell$ contributes $\lceil\ell/2\rceil$ centers. This gives a largest independent set of centers that includes the required ones. Replace incident edge pads at every chosen center by one star. For a legal view the leaves of the new star expose identical masked values, and the center cannot be read with a leaf. The original restriction of when a field may be omitted still depends on the permitted color report; filling the local mask coordinate and then dropping skipped coordinates does not add an observable field. Capacities do not increase, since a new center uses one bit in lieu of two.
 
@@ -62,6 +76,17 @@ No split, no body without cores, and no rail with more than one paid edge can en
 \item At $(11,9)$ the charge is $-1$ with no slack. Exactly $J-1$ connectors have charge one and there is no extra positive-length tail or connector. Counting edges gives $J+4(J-1)=11$: three singleton rails and two four-edge connectors.
 \item At $(5,4)$ the charge is zero with one unit of slack. There may be one extra charge-one piece, or one separating connector of charge two in place of charge one. In the first case the edge count forces one singleton rail and one four-edge piece (either a tail or a connector into an otherwise unmarked shared train). In the second case the count forces two singleton rails with a single three-edge connector between them. These are the only possibilities.
 \end{itemize}
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}ll@{}}
+$(5,4)$, one four-edge piece & $\mathsf P\,\mathsf C_4$ (up to reflection)\\
+$(5,4)$, one three-edge connector & $\mathsf P\,\mathsf C_3\,\mathsf P$\\
+$(11,9)$ & $\mathsf P\,\mathsf C_4\,\mathsf P\,\mathsf C_4\,\mathsf P$
+\end{tabular}
+\caption{Exceptional geometries after contracting shared trains to sites. A $\mathsf P$ is a single paid edge and $\mathsf C_j$ is a piece of $j$ physical edges outside the trains. In the first row the piece may be a tail or may end at another shared train. Train edges are not counted in this diagram.}
+\label{fig:upper-exceptions}
+\end{figure}
+
 The middle paid edge in the $(11,9)$ case joins two distinct cores, not a core and a terminal. Consequently the facing cores of the two four-edge links on either side of that edge are distinct even if the paths to the edge have shared-flank contacts. A change to one connector cannot force a transmission at the facing core of the other connector.
 
 \paragraph{Four-edge replacement.}
@@ -83,4 +108,15 @@ In the construction of a width-five flank, designate a color $i$ to have only on
 The new edges to $T$ or $S$ used by a replacement may serve as paid edges for Lemma~\ref{lem:carrier}: the adjacent internal site is simply its exterior site. They are not counted in the initial rail decomposition.
 In all rows the opposite side of any newly transmitting core meets a shared flank, a paid edge, or no exterior vertex. A full-color substitution at a width-five flank maintains its existing sending direction. A newly paired carrier only uses phase variables of a shared train with no outgoing color reports; its exterior sites can have other coordinates. After the replacement, each edge is still decoded by a local factor. Each independent view satisfies the conditions of Lemma~\ref{lem:report-assembly}: the conditional star selects coordinates from its lawful color reports, the ordinary stars and pads use independent masks, and each new carrier uses the joint law of Lemma~\ref{lem:carrier}. This proves simultaneous secrecy without adding an independence assumption across the two ends of a carrier.
 
-The accompanying construction notes give an explicit nine-vertex replay of this four-edge substitution.
+\paragraph{Nine-vertex example.}
+On $(2,6,3,3,6,4,3,4,2)$ the core is at vertices $2$--$5$. The outside edge $1$--$2$ and the four-edge piece $5$--$9$ would together cost four bits before replacement. Pair $1$--$2$ with $5$--$6$, use a star on $6$--$7$--$8$, and keep a pad on $8$--$9$. Thus one phase and three bits suffice: $48$ tapes instead of $96$. This construction is within $U(9)=72$; it is not an individual optimality claim. For the independent fair bits $K,M,P$ and the phase sign $e$, the share coordinates in path order are
+\[
+\begin{array}{c|ccccccccc}
+\text{vertex}&1&2&3&4&5&6&7&8&9\\\hline
+\text{core color}&-&x&B&C&y&-&-&-&-\\
+\text{carrier bit}&K&K\oplus s&-&-&K\oplus s\oplus e&K\oplus e&-&-&-\\
+\text{star bit}&-&-&-&-&-&M\oplus s&M&M\oplus s&-\\
+\text{last pad}&-&-&-&-&-&-&-&P&P\oplus s
+\end{array}
+\]
+where a dash means that no coordinate is stored.

@@ -2,7 +2,7 @@
 
 These examples illustrate, but are not used to prove, the manuscript's scope
 restriction and general four-edge replacement. The executable independent
-checks are in [the revision replay](../review/replay_independent_revision.py).
+checks are in [the revision replay](../verify/replay_independent_revision.py).
 
 ## A five-vertex scope counterexample
 

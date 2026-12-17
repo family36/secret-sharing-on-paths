@@ -1,5 +1,12 @@
 \section{A lower bound for arbitrary dealer probabilities}\label{sec:lower}
 
+\begin{lemma}[Transitive transports]\label{lem:transitive-transport}
+Let two laws on a finite set $\Omega$ have equal projected report laws for each allowed observation $v$. If its two report maps are injective with the same image, let $T_v$ be the first map followed by the inverse of the second on that image. If the permutations $T_w^{-1}T_v$ generate a transitive action on $\Omega$, both laws are uniform.
+\end{lemma}
+\begin{proof}
+Writing $Q_s$ for the two laws, equality and injectivity give $Q_1=(T_v)_*Q_0$ for every $v$. Thus $Q_0$ is invariant under every $T_w^{-1}T_v$ and under the generated group. Transitivity makes all its point masses equal, and a permutation sends the uniform law to itself.
+\end{proof}
+
 \subsection{Shared cores and the joint phase law}
 Let $r$ four-vertex cores be arranged in a path of $3r+1$ vertices; consecutive cores share the right flank $D_i$ of one with the left flank $A_{i+1}$ of the next. Set $\pi_i=(x_i,y_i,3-x_i-y_i)\in S_3$. The triple represents an ordering of the three colors. In the notation of Lemma~\ref{lem:four}, a legal local observation can read:
 \[
@@ -16,7 +23,7 @@ Use all-zero modes as a neutral observation, so the two joint phase laws coincid
 \[
 \alpha_1,\quad \beta_i\alpha_{i+1}\ (1\le i<r),\quad \beta_r.
 \]
-If $\alpha_i$ is generated, its conjugate by $\beta_i\alpha_{i+1}$ is the other transposition $\beta_i\alpha_i\beta_i$ on coordinate $i$. These two generate all permutations there, so $\beta_i$ and then $\alpha_{i+1}$ can be generated. The final $\beta_r$ completes the group $S_3^r$. Its action on phase words is transitive; every word therefore has probability $6^{-r}$ in both secrets. In general, when a family of legal reports proves invariance under generators of a transitive action on a finite phase set, any two phase probabilities agree. The substantive step here is that these generators come from legal observations, not from a symmetry assumed of the encoder.
+If $\alpha_i$ is generated, its conjugate by $\beta_i\alpha_{i+1}$ is the other transposition $\beta_i\alpha_i\beta_i$ on coordinate $i$. These two generate all permutations there, so $\beta_i$ and then $\alpha_{i+1}$ can be generated. The final $\beta_r$ completes the group $S_3^r$. Its action on phase words is transitive; every word therefore has probability $6^{-r}$ in both secrets.
 
 \subsection{A binary tip doubles the joint phase space}
 Attach a capacity-two vertex $H$ after $D_r$. It is nonconstant by Lemma~\ref{lem:half}. For each $D_r$ symbol, edge recovery forces two different deterministic tip values in the two secrets. Thus $K=H\oplus s$ is read from $D_r$ alone. Write $p_s(\pi,h)$ for the joint law of phase word and tip value. The neutral observation can also read $K$, giving $p_0(\pi,h)=p_1(\pi,h\oplus1)$. The initial $-$ and all internal pairs $+,-$ still read $D_r$, so comparing them with the neutral observation gives the same left and internal generators with no flip of $h$. The final $+$ omits $D_r$ and may include the physical tip $H$: its distance from $C_r$ is two. Comparing this observation with the neutral one gives the final generator $(\beta_r,1)$, where $1$ flips $h$. As before all earlier components and $(\alpha_r,0)$ are generated. The product $(\alpha_r,0)(\beta_r,1)$ has cube $(1,1)$, the pure flip, since the product of the two transpositions has order three. The resulting action is transitive on $S_3^r\times\{0,1\}$. Thus $p_s(\pi,h)=1/(2\cdot6^r)$ in each secret.
@@ -40,5 +47,21 @@ For any prior on the secret bit, the maximum over $c\in\F_n$ of the infimum of $
 On each attaining vector with $n\ge4$, for either fixed secret the uniform projection described above is a deterministic function of the full shares $X$. Hence $H(P_s)\ge\log_2\M(n)$ for each secret $s$. Averaging with its prior gives the same lower bound for $H(X\mid S)$, also when one secret has prior probability zero. The length-one case is zero; the length-two and length-three attaining vectors force a fair binary share at a vertex incident to an edge by Lemma~\ref{lem:half}. Its law is the same in both secrets. For every feasible vector the uniform construction uses at most $\M(n)$ indices and $H(X\mid S)\le H(R)$. Combining both directions proves the statement. It does not equate the two infima at each capacity vector.
 \end{proof}
 
-\paragraph{An individual word need not attain the worst-case bound.}
-For $c=(3,3,3,9,9,3,3,3)$ the standard upper construction uses two core phases and one pad, hence $72$ tapes. Instead use the $(3,9)$ bridge in Appendix~\ref{sec:short-proof}, leaving the fourth vertex with three symbols. Two independent uniform phases now give a $36$-tape scheme. The joint phase argument at the start of that appendix applies to two cores linked by an edge and forces $36$ equiprobable phase pairs in any scheme. Thus this particular word has $\mu_{\rm unif}(c)=36$ and $h_\alpha(c)=\log_2 36$ for every order, whereas $\M(8)=72$.
+\subsection{Exact costs for chains with shared and direct joins}
+\begin{theorem}[Ternary core chains]\label{thm:core-chain}
+Form a path from $r\ge1$ four-vertex cores, each with inner capacities three and flank capacities at least three. Consecutive cores either share one flank of capacity at least nine or have their facing flanks joined by an edge. There are no other vertices. Suppose each joining edge can be directed toward a flank of capacity at least nine so that no core sends on both sides. Then
+\[
+\mu_{\rm unif}(c)=6^r,\qquad h_\alpha(c)=r\log_2 6\quad(0\le\alpha\le\infty).
+\]
+The feasible uniform tape counts are exactly the positive multiples of $6^r$. For any secret prior the infimum of $H(X\mid S)$ is also $r\log_2 6$.
+\end{theorem}
+\begin{proof}
+Split the chain at the direct edges into maximal blocks of shared cores. Use the three modes above. To vary the legal observations on one block, fix each block strictly to its left to have only a final $+$, all other modes zero; fix each block to its right to have only an initial $-$, all other modes zero. These modes omit respectively the last flank and first flank of those blocks. Thus every direct edge has an unobserved end regardless of the mode choice in the selected block. Within that block, use its all-zero modes, initial $-$, final $+$, and each internal pair $+,-$, as in the shared-only proof. These are all legal on the full path.
+
+Projected reports use both projected colors when a common flank is read. For any of the specified legal mode words $v$ the reports are injective in the tuple of phases for each secret, with the same image: the coordinatewise swaps carry one encoding of the reports to the other. Lemma~\ref{lem:transitive-transport} applies. Comparing each mode with the selected block's all-zero mode cancels all fixed external swaps. On a block from $a$ to $b$, the resulting generators are $\alpha_a$, $\beta_j\alpha_{j+1}$ for $a\le j<b$, and $\beta_b$. The conjugation argument above generates $S_3$ independently on each coordinate of the block. Varying the block gives all of $S_3^r$, so both phase laws are uniform on $6^r$ words. The phase word is deterministic both from the tape at a fixed secret and from the full shares given that secret. The atom, divisibility and conditional-entropy arguments of the preceding subsection give the lower bounds.
+
+For attainment, sample independent uniform phases and set all wide secrets to zero. Store two projected colors at each common flank. On each direct edge, send the missing color of the source core to the receiver, storing it alongside that flank's own color. Every flank belongs to at most one junction and each receiver uses at most nine symbols. On a direct edge the source color equals its transmitted missing color exactly in the narrow secret, which gives recovery. A legal independent view reading the receiver cannot also read the sending flank. Since no core sends in both directions, the view induces at most one supplemented one-sided report per core, with a law independent of the secret by Lemma~\ref{lem:one-sided}. These reports are independent across cores, and the actual view is a deterministic function of them. The construction uses $6^r$ tapes. Duplicating all rows equally gives each positive multiple.
+\end{proof}
+
+\paragraph{An exponential gap for the general construction.}
+For $r\ge2$, take the word obtained by concatenating $(3,3,3,9)$, then $r-2$ copies of $(9,3,3,9)$, then $(9,3,3,3)$. It has $n=4r$ vertices. Orienting all joins to the right gives optimum $6^r$ by Theorem~\ref{thm:core-chain}. By contrast, Section~\ref{sec:upper}'s construction treats all $r-1$ direct joins as paid edges on one rail; its extra bit count is $\lceil(r-1)/2\rceil=\lfloor r/2\rfloor$. Here neither exceptional budget occurs. Its tape count is therefore larger than the optimum by the factor $2^{\lfloor n/8\rfloor}$, or $\lfloor n/8\rfloor$ bits in logarithmic units. For $r=2$ the counts are $72$ and $36$. This compares a specific general construction with the exact cost on one family, not two different worst-case bounds.

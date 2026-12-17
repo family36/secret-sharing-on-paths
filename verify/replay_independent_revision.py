@@ -111,6 +111,35 @@ def example_exception_nine(s):
     return rows
 
 
+def core_chain(joins):
+    # S identifies two flanks; R and L send the source's missing color.
+    starts = [0]
+    for join in joins:
+        starts.append(starts[-1] + (3 if join == "S" else 4))
+    if any(a == "L" and b == "R" for a, b in zip(joins, joins[1:])):
+        raise ValueError("A core cannot send through both flanks")
+    caps = [3] * (starts[-1] + 4)
+    for i, join in enumerate(joins):
+        caps[starts[i] + 3 if join == "L" else starts[i + 1]] = 9
+
+    def table(secret):
+        rows = []
+        for phases in product(PHASES, repeat=len(starts)):
+            row = [()] * len(caps)
+            for a, phase in zip(starts, phases, strict=True):
+                for offset, color in enumerate(core(phase, secret)):
+                    row[a + offset] += (color,)
+            for i, join in enumerate(joins):
+                if join == "R":
+                    row[starts[i + 1]] += (phases[i][1 if secret else 2],)
+                elif join == "L":
+                    row[starts[i] + 3] += (phases[i + 1][0 if secret else 2],)
+            rows.append(tuple(row))
+        return rows
+
+    return tuple(caps), table
+
+
 def main():
     verify("five-site valid source", (3, 3, 3, 6, 4), example_five)
     obs = (1, 4)  # B and augmented T
@@ -131,6 +160,11 @@ def main():
     verify("left eleven-site window", cap[::-1],
            lambda s: [row[::-1] for row in example_window_eleven(s)])
     verify("four-edge exception", (2, 6, 3, 3, 6, 4, 3, 4, 2), example_exception_nine)
+    for length in (1, 2):
+        for joins in map("".join, product("SLR", repeat=length)):
+            if "LR" not in joins:
+                caps, table = core_chain(joins)
+                verify("core chain " + joins, caps, table)
 
 
 if __name__ == "__main__":
