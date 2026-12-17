@@ -2,6 +2,8 @@
 
 **Author** Keita Yamamoto · **Status** Preprint, not peer reviewed · 17 December 2026
 
+> This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible.
+
 Read the [paper (PDF)](paper/main.pdf) or see the [LaTeX source](paper/main.tex).
 
 **DOI (preprint v1.1.0):** [10.5281/zenodo.25319659](https://doi.org/10.5281/zenodo.25319659).
