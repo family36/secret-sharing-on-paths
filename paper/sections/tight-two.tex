@@ -14,6 +14,8 @@ Keep the actual $D$ glyph in the legal reports $AD\cup B'D'$ and $BD\cup B'D'$. 
 
 Call a color class on one side \emph{separating} at a color on the other if its two secret supports of glyphs, unioned over all phases for the fixed color pair, are disjoint. For a two-glyph class of $D$, separation at $u=j$, after labeling its glyphs, would require $F_y=0$ on $u=j$ and $F_y=1$ on $w=j$. The average equality forces $F_y=0$ on $v=j$, hence $F_y=[w=j]$. This class is then deterministic conditional on the phases and secret and separates at no other color. The same facts hold on the right by reflection.
 
+For the rest of this appendix assume that $(a,b)=(6,6)$.
+
 \paragraph{Two glyphs in every class.}
 If a $D$ color $i$ has one glyph, $V$ reads the mark $[\ell=i]$ of the left missing color $\ell$ by Lemma~\ref{lem:mark}. Both values occur for every $u$, so capacity six leaves exactly one glyph at each $(u,[\ell=i])$. For each $y\ne i$, take $x=i$. The mark is zero in both secrets: $\ell$ is either $z$ or $y$. For each fixed $u$, the $V$ glyph is then fixed and identical in both secrets. Edge recovery forces separation on the $D$ side. By marginal transport the separation does not depend on fixing $x=i$. Thus each of the two other classes must separate at all three colors $u$. One glyph cannot separate at all, and two separate at most once, so the total is at least $1+3+3>6$. This contradiction, and reflection, leave exactly two glyphs per color at both ends. Label those glyphs by bits $d,e$.
 
@@ -40,4 +42,19 @@ At capacities $(a,b)=(6,6)$ each facing color class has two actual glyphs, and e
 \end{lemma}
 \begin{proof}
 The two-glyph property was proved above. Use the parity relation from Lemma~\ref{lem:tight-parity}. In the right-wide secret, varying $Q$ at fixed $u$ leaves the $V$ marginal fixed for each $P$, so the $D$ marginal is fixed. Applying the same reasoning in the right-narrow secret and transporting back shows that $F_y$ is also constant at fixed $w$. Because the bipartite graph $u\ne w$ is connected, $F_y$ is constant on all six phases. Symmetrically the $V$ marginal depends only on $u$, and by transport neither marginal changes between secrets. At a fixed color pair the parity changes between secrets, so both binary marginals must be fair. Uniformity of $(P,Q)$ then gives the claimed joint uniformity and the entropy and divisibility lower bounds.
+\end{proof}
+
+\begin{lemma}[Fair bits between trains]\label{lem:tight-trains}
+Suppose two shared trains of four-vertex cores are joined by one tight edge with facing capacities $(6,6)$. In any perfect scheme, the bit of either facing glyph is fair given the phase word of both trains and either fixed secret, in the fixed binary labels of each color class.
+\end{lemma}
+\begin{proof}
+Let the left and right trains have $m$ and $n$ cores. Denote the boundary colors by $y,u$ and the corresponding glyph bits by $d,e$. Restriction to the two boundary cores gives the two-glyph property, the parity relation $d\oplus e=s\oplus\kappa_{y,u}$, and fairness given those two phases. The phase uniformity argument of Theorem~\ref{thm:core-chain}, which does not require an orientation, gives full support on all $6^{m+n}$ phase words in either secret. Set $F_s(\Pi)=\Pr(d=1\mid\Pi,s)$.
+
+Use mode $-$ at the first right core, and zero modes at the rest of the right train. This omits the first right flank. In the left train use all zero modes, or change them to the initial $-$ mode, or to a single internal pair $+,-$. All these views are legal on both trains and keep the last left flank. In every view retain the phase reports and the same actual bit $d$ at that flank. The phase transport across the two secrets is the coordinatewise swap from Section~\ref{sec:lower}; it preserves $y$ and the extra bit when the report is kept fixed. For each of the views, equality of the report laws transports the joint law of $(\Pi,d)$ between secrets by its phase permutation with $d$ unchanged. Comparing with the all-zero left modes cancels the right swaps and gives invariance, within each secret, under
+\[
+  \alpha_1,\qquad \beta_j\alpha_{j+1}\quad(1\le j<m)
+\]
+on the left. The phase law is uniform, so $F_s$ is invariant under these permutations as well. The conjugation argument of Section~\ref{sec:lower} gives arbitrary $S_3$ actions on the first $m-1$ phases and $\alpha_m$ on the last. The last swap interchanges the two orders at each fixed $y$. Thus $F_s$ can depend on the left train only through $y$.
+
+Reflection gives the analogous right-train statement for the marginal of $e$ at fixed $u$. At fixed $s,y,u$, the parity offset is fixed, so the same right-train invariance holds for $d$. Together the two invariances give $F_s(\Pi)=f_s(y,u)$. The conditional mean over all phase words with the two boundary phases fixed is therefore $f_s(y,u)$ itself. Lemma~\ref{lem:tight-fair} makes this mean $1/2$, so $d$ is fair given the full phase word. The parity relation gives the same conclusion for $e$.
 \end{proof}

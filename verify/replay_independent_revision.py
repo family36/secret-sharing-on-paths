@@ -167,43 +167,60 @@ def core_chain(joins):
     return tuple(caps), table
 
 
-def tw_chain(joins):
-    """All joins are direct. Pair consecutive tight edges left to right."""
-    r = len(joins) + 1
-    caps = [3] * (4 * r)
+def stw_chain(joins):
+    """Build the physical path, then allocate pads on the contracted path."""
+    starts = [0]
+    for join in joins:
+        starts.append(starts[-1] + (3 if join == "S" else 4))
+    caps = [3] * (starts[-1] + 4)
+    # cuts[t]: first core of train t; one trailing sentinel.
+    cuts = [0]
     for i, join in enumerate(joins):
-        caps[4*i+3:4*i+5] = [6 if join == "T" else 9] * 2
+        a = starts[i + 1]
+        if join == "S":
+            caps[a] = 9
+        else:
+            cuts.append(i + 1)
+            caps[a-1:a+1] = [6 if join == "T" else 9] * 2
+    cuts.append(len(starts))
+    direct = joins.replace("S", "")
     pads = []
     i = 0
-    while i < len(joins):
-        if joins[i] == "W":
+    while i < len(direct):
+        if direct[i] == "W":
             i += 1
         else:
-            paired = joins.startswith("TT", i)
-            pads.append((i, paired))
+            paired = direct.startswith("TT", i)
+            pads.append((cuts[i+1], cuts[i+2] if paired else None))
             i += 2 if paired else 1
 
     def table(s):
         rows = []
-        for phases in product(PHASES, repeat=r):
-            colors = [(x,) for p in phases for x in core(p, s)]
+        for phases in product(PHASES, repeat=len(starts)):
+            colors = [()] * len(caps)
+            for a, phase in zip(starts, phases, strict=True):
+                for offset, color in enumerate(core(phase, s)):
+                    colors[a + offset] += (color,)
             for i, join in enumerate(joins):
-                if join == "W":  # D_i sends its missing color to A_{i+1}.
-                    colors[4*i+4] += (phases[i][1 if s else 2],)
+                if join == "W":  # Left core sends its missing color rightward.
+                    colors[starts[i+1]] += (phases[i][1 if s else 2],)
             for bits in product(BITS, repeat=len(pads)):
                 row = colors.copy()
-                for k, (i, paired) in zip(bits, pads, strict=True):
-                    row[4*i+3] += (k,)
-                    row[4*i+4] += (k ^ s,)
-                    if paired:
-                        x, y, z = phases[i+1]
-                        e = ((x > y) + (x > z) + (y > z)) % 2
-                        row[4*i+7] += (k ^ s ^ e,)
-                        row[4*i+8] += (k ^ e,)
+                for k, (first, stop) in zip(bits, pads, strict=True):
+                    a = starts[first]
+                    row[a-1] += (k,)
+                    row[a] += (k ^ s,)
+                    if stop is not None:
+                        # XOR the permutation parities across the entire carrier.
+                        e = sum((x > y) + (x > z) + (y > z)
+                                for x, y, z in phases[first:stop]) % 2
+                        b = starts[stop]
+                        row[b-1] += (k ^ s ^ e,)
+                        row[b] += (k ^ e,)
                 rows.append(tuple(row))
         return rows
 
-    return tuple(caps), table
+    return tuple(caps), table, starts, cuts
 
 
 def maximum_matchings(joins):
@@ -232,24 +249,68 @@ def check_prefixes(r, matching):
     return count
 
 
-def replay_tw():
-    words = views = prefixes = 0
+def conditional_replay(rows, starts, cuts, matching):
+    """Use actual shares, not the construction's random seeds, at fixed secret."""
+    r = len(starts)
+    # At a shared site the two coordinates are (previous y, next x).
+    def project(row, i, j):
+        phases = tuple((row[a][int(a > 0 and a == starts[h-1] + 3)], row[a+3][0])
+                       for h, a in enumerate(starts) if cuts[i] <= h < cuts[j])
+        bits = tuple(row[starts[cuts[t+1]]][1] for t in matching if i <= t < j)
+        return phases, bits
+
+    n = len(cuts) - 1
+    assert len({project(row, 0, n) for row in rows}) == len(rows) == 6**r * 2**len(matching)
+    count = i = 0
+    obs = set()
+    while i < n:
+        j = i + (2 if i in matching else 1)
+        assert all(a+1 not in obs and a+1 < starts[cuts[i]] for a in obs)
+        assert all(starts[cuts[t+1]] in obs for t in matching if t < i)
+        bins = {}
+        prior = {}
+        for row in rows:
+            z = tuple(row[a] for a in sorted(obs))
+            old = project(row, 0, i)
+            assert prior.setdefault(z, old) == old
+            bins.setdefault(z, Counter())[project(row, i, j)] += 1
+        size = 6**(cuts[j]-cuts[i]) * (2 if i in matching else 1)
+        assert all(len(b) == size and len(set(b.values())) == 1 for b in bins.values())
+        count += len(bins)
+        # Read AD on all but the last core of each train, then AC.
+        for t in range(i, j):
+            for h in range(cuts[t], cuts[t+1]):
+                a = starts[h]
+                obs.update((a, a + (2 if h+1 == cuts[t+1] else 3)))
+        i = j
+    return count
+
+
+def replay_stw():
+    words = views = cases = laws = prefixes = 0
     for s in BITS:
         assert len({core(p, s)[::2] for p in PHASES}) == 6  # AC reads a phase.
     for r in range(2, 12):
         for joins in map("".join, product("TW", repeat=r-1)):
-            matchings = maximum_matchings(joins)
-            for matching in matchings:
+            for matching in maximum_matchings(joins):
                 prefixes += check_prefixes(r, matching)
-            if r <= 4:
-                caps, table = tw_chain(joins)
-                expected = 6**r * 2**len(matchings[0])
-                views += verify("direct chain " + joins, caps, table, expected,
-                                maximal_only=True)
-                words += 1
-    assert (words, views) == (14, 818)
-    print(f"T/W finite replays: {words} words (2-4 cores), {views} maximal views; "
-          f"{prefixes} conditioning prefixes (geometry only, 2-11 cores)")
+    for r in range(1, 5):
+        for joins in map("".join, product("STW", repeat=r-1)):
+            caps, table, starts, cuts = stw_chain(joins)
+            matchings = maximum_matchings(joins.replace("S", ""))
+            expected = 6**r * 2**len(matchings[0])
+            tables = [table(s) for s in BITS]
+            views += verify("chain " + (joins or "single core"), caps,
+                            tables.__getitem__, expected, maximal_only=True)
+            for matching in matchings:
+                for rows in tables:
+                    laws += conditional_replay(rows, starts, cuts, matching)
+                cases += 1
+            words += 1
+    print(f"S/T/W finite replays: {words} words (1-4 cores), {views} maximal views; "
+          f"{cases} maximum matchings, {laws} conditional laws; "
+          f"{prefixes} T/W conditioning prefixes (geometry only, 2-11 cores)")
+    assert (words, views, cases, laws) == (40, 2039, 46, 11684)
 
 
 def main():
@@ -283,7 +344,7 @@ def main():
             if "LR" not in joins:
                 caps, table = core_chain(joins)
                 verify("core chain " + joins, caps, table, 6 ** (length + 1))
-    replay_tw()
+    replay_stw()
 
 
 if __name__ == "__main__":
