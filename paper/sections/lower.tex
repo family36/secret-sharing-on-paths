@@ -3,7 +3,7 @@
 \subsection{Shared cores and a binary tip}
 A train of $r$ cores occupies $3r+1$ vertices, and its phases are jointly uniform by Lemma~\ref{lem:phase-uniform}. We use the modes and swaps of Section~\ref{sec:phase-modes} to extend this projection by one bit.
 
-Attach a capacity-two vertex $H$ after $D_r$. It is nonconstant by Lemma~\ref{lem:half}. For each $D_r$ symbol, edge recovery forces two different deterministic tip values in the two secrets. Thus $K=H\oplus s$ is read from $D_r$ alone. Write $p_s(\pi,h)$ for the joint law of phase word and tip value. The neutral observation can also read $K$, giving $p_0(\pi,h)=p_1(\pi,h\oplus1)$. The initial $-$ and all internal pairs $+,-$ still read $D_r$, so comparing them with the neutral observation gives the same left and internal generators with no flip of $h$. The final $+$ omits $D_r$ and may include the physical tip $H$: its distance from $C_r$ is two. Comparing this observation with the neutral one gives the final generator $(\beta_r,1)$, where $1$ flips $h$. The conjugation in Lemma~\ref{lem:phase-uniform} gives all earlier components and $(\alpha_r,0)$ are generated. The product $(\alpha_r,0)(\beta_r,1)$ has cube $(1,1)$, the pure flip, since the product of the two transpositions has order three. The resulting action is transitive on $S_3^r\times\{0,1\}$. Thus $p_s(\pi,h)=1/(2\cdot6^r)$ in each secret.
+Attach a capacity-two vertex $H$ after $D_r$. It is nonconstant by Lemma~\ref{lem:half}. For each $D_r$ symbol, edge recovery forces two different deterministic tip values in the two secrets. Thus $K=H\oplus s$ is read from $D_r$ alone. Write $p_s(\pi,h)$ for the joint law of phase word and tip value. The neutral observation can also read $K$, giving $p_0(\pi,h)=p_1(\pi,h\oplus1)$. The initial $-$ and all internal pairs $+,-$ still read $D_r$, so comparing them with the neutral observation gives the same left and internal generators with no flip of $h$. The final $+$ omits $D_r$ and may include the physical tip $H$: its distance from $C_r$ is two. Comparing this observation with the neutral one gives the final generator $(\beta_r,1)$, where $1$ flips $h$. The conjugation argument in Lemma~\ref{lem:phase-uniform} generates all earlier components together with $(\alpha_r,0)$. The product $(\alpha_r,0)(\beta_r,1)$ has cube $(1,1)$, the pure flip, since the product of the two transpositions has order three. The resulting action is transitive on $S_3^r\times\{0,1\}$. Thus $p_s(\pi,h)=1/(2\cdot6^r)$ in each secret.
 
 \subsection{Extremal vectors and entropy}
 For $r\ge1$, write $V_r$ for $r-1$ repeats of $(3,3,9)$ in order. The lower-bound vectors at lengths $3r+1,3r+2,3r+3$ are
@@ -88,3 +88,17 @@ Without shared flanks, $\mathsf{TTW}$ and $\mathsf{TWT}$ have the same multiset 
 (3,3,3,6,6,3,3,9,3,3,6,6,3,3,3).
 \]
 Its central two cores form one train after contraction, so its two tight edges need one bit and its minimum is $2592$. In contrast, $\mathsf{TWT}$ uses $16$ vertices and two bits. Counting the lengths of consecutive $\mathsf T$ runs after contraction gives the optimum exponent in one scan. This is a result for the specified joins, not an instance-wise optimum for arbitrary capacity words.
+
+\begin{corollary}[Exponential separation under rearrangement]\label{cor:rearrangement}
+For $r\ge1$, let $c_r=(6,3,3,6)^r$ and $d_r=(3,6)^{2r}$, with powers denoting concatenation. The words have the same multiset of capacities but
+\[
+ \mu_{\rm unif}(c_r)=6^r2^{\lfloor r/2\rfloor},\qquad
+ \mu_{\rm unif}(d_r)=4^r.
+\]
+At every R\'enyi order the difference $h_\alpha(c_r)-h_\alpha(d_r)$ is $r\log_2(3/2)+\lfloor r/2\rfloor$.
+\end{corollary}
+\begin{proof}
+For $c_r$, all joins between successive cores are tight, so Theorem~\ref{thm:tight-matching} applies with matching size $\lfloor r/2\rfloor$.
+
+For $d_r$, sample $2r$ independent fair bits, denoted by $K_i$. At position $2i-1$ store $K_i$. At $2i$ for $i<2r$ store $(K_i\oplus s,K_{i+1}\oplus s)$; at the final position store $K_{2r}\oplus s$. Each odd position uses two symbols and each even position at most four. Every edge recovers by XOR. An independent set can see an unmasked bit or copies of its masked version, but never both, since the masked copies are at its two neighbors (or just one at the end). Different bits are independent, so the joint law is secret-independent. This construction attains the unrestricted lower bound in Proposition~\ref{prop:baseline} with $2r$ fair bits. Taking logarithms of the two costs yields the stated difference.
+\end{proof}
